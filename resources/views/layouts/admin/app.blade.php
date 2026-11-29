@@ -16,14 +16,14 @@
 
 -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <!-- Primary Meta Tags -->
-    <title>@yield('title', 'Dashboard') - PFW Lab</title>
+    <title>@yield('title', 'Dashboard') - KHP Vet</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="title" content="@yield('title', 'Dashboard') - PFW Lab">
+    <meta name="title" content="@yield('title', 'Dashboard') - KHP Vet">
     <meta name="author" content="Themesberg">
 
     <!-- Favicon -->

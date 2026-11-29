@@ -1,7 +1,7 @@
 @font-face { font-family: 'Jakarta'; src: url('../fonts/jakarta.ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
 :root {
     --navy: #0f3057; --blue: #3b82f6; --blue-d: #2563eb; --teal: #14b8a6; --teal-d: #0f766e;
-    --bg: #eef4fd; --line: #e2e8f0; --text: #1e293b; --muted: #64748b; --soft: #94a3b8;
+    --bg: #eff6ff; --line: #e2e8f0; --text: #1e293b; --muted: #64748b; --soft: #94a3b8;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { min-height: 100%; }
@@ -118,3 +118,16 @@ td a.act:hover { text-decoration: underline; }
     .page-head { flex-direction: column; }
 }
 @media (max-width: 520px) { .stats { grid-template-columns: 1fr; } .profile div:not(.avatar) { display: none; } }
+
+/* KHP Vet dashboard polish */
+:root { --navy: #103e49; --blue: #087f82; --blue-d: #075e63; --teal: #18a99a; --teal-d: #087f82; --bg: #f2f8f7; --line: #e2eceb; }
+body { background: #f2f8f7; }
+.sidebar { background: linear-gradient(180deg, #103e49, #0b303a); box-shadow: 8px 0 28px rgba(12,54,62,.08); }
+.menu a.active { background: linear-gradient(100deg, #0b9991, #087f82); box-shadow: 0 8px 18px rgba(8,127,130,.22); }
+.topbar { border-bottom-color: #e2eceb; box-shadow: 0 3px 14px rgba(23,52,59,.025); }
+.card { border-radius: 16px; border-color: #e2eceb; box-shadow: 0 5px 20px rgba(23,52,59,.045); }
+.stat { padding: 22px; }
+.stat .value { color: #17343b; }
+.btn-primary { background: #087f82; box-shadow: 0 7px 16px rgba(8,127,130,.16); }
+.btn-primary:hover { background: #075e63; }
+@media (max-width: 800px) { .sidebar { box-shadow: 0 8px 25px rgba(12,54,62,.12); } }

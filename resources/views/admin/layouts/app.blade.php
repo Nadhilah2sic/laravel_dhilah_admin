@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>@yield('title', 'Admin') - KANTINKU</title>
+  <title>@yield('title', 'Admin') - KHP Vet</title>
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="{{ asset('assets-admin/images/favicon.ico') }}">
@@ -37,7 +37,7 @@
   <!-- ================= START: Sidebar ================= -->
   <div class="sidebar-wrapper" id="sidebar">
     <a href="/Admin" class="sidebar-brand">
-      <span>KANTINKU</span>
+      <span>KHP Vet</span>
     </a>
 
     <div class="flex-grow-1 overflow-y-auto">
@@ -76,7 +76,7 @@
     </div>
 
     <div class="sidebar-profile">
-      <img src="{{ asset('assets-admin/images/kantinku.png') }}" alt="Administrator" class="sidebar-profile-img"
+      <img src="{{ asset('assets/images/logo-khp-vet.png') }}" alt="Logo KHP Vet" class="sidebar-profile-img"
         onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop'">
       <div class="sidebar-profile-info">
         <div class="sidebar-profile-name">Administrator</div>
@@ -131,7 +131,7 @@
         <div class="dropdown ms-2">
           <button class="navbar-profile-btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
             aria-expanded="false" id="profile-dropdown">
-            <img src="{{ asset('assets-admin/images/kantinku.png') }}" alt="Profile Image" class="navbar-profile-img">
+            <img src="{{ asset('assets/images/logo-khp-vet.png') }}" alt="Logo KHP Vet" class="navbar-profile-img">
             <span class="navbar-profile-name d-none d-md-inline">Administrator</span>
             <i class="bi bi-chevron-down navbar-profile-caret"></i>
           </button>
@@ -171,9 +171,9 @@
     <!-- Footer -->
     <footer class="footer-custom mt-4">
       <div class="footer-left">
-        <span class="footer-logo"><i class="bi bi-asterisk"></i> KANTINKU</span>
+        <span class="footer-logo"><i class="bi bi-asterisk"></i> KHP Vet</span>
         <span class="footer-separator">|</span>
-        <span class="footer-copy">© 2026 KANTINKU</span>
+        <span class="footer-copy">© 2026 KHP Vet</span>
       </div>
       <div class="footer-right">
         <ul class="footer-links">

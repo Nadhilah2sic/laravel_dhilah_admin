@@ -3171,3 +3171,31 @@ span.flatpickr-weekday {
 
 
 
+
+/* KHP Vet brand refinement — visual overrides only. */
+:root {
+    --bs-body-bg: #f2f8f7;
+    --brand-forest-dark: #103e49;
+    --brand-forest-medium: #0b5960;
+    --brand-forest-light: #087f82;
+    --brand-lime: #a8ead7;
+    --brand-lime-hover: #c6f5e8;
+    --brand-lime-translucent: rgba(168, 234, 215, .16);
+    --text-main: #17343b;
+    --text-muted-green: #71858a;
+    --text-sidebar-muted: #a8c3c2;
+    --border-light: #e2eceb;
+}
+body { color: var(--text-main); }
+.sidebar-wrapper { background: linear-gradient(180deg, #103e49 0%, #0b303a 100%); }
+.sidebar-brand { letter-spacing: -.035em; }
+.sidebar-menu-link { border-radius: 11px; }
+.sidebar-menu-link.active { background: rgba(168,234,215,.13); }
+.sidebar-menu-link.active::before { background: #a8ead7; }
+.sidebar-menu-link.active i { color: #a8ead7; }
+.main-wrapper { background: #f2f8f7; }
+.navbar-custom { border-bottom-color: #e2eceb; box-shadow: 0 3px 14px rgba(23,52,59,.025); }
+.card, .content-card, .table-card { border-radius: 16px; }
+.btn-primary, .btn-success { background-color: #087f82; border-color: #087f82; }
+.btn-primary:hover, .btn-success:hover { background-color: #075e63; border-color: #075e63; }
+.form-control:focus, .form-select:focus { border-color: #5bb8ae; box-shadow: 0 0 0 .2rem rgba(8,127,130,.12); }

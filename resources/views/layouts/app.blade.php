@@ -8,7 +8,8 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-[#f7f9fc] text-slate-800 antialiased">
-    @auth
+    {{-- Cangkang admin hanya untuk admin; tamu & pemilik hewan memakai navbar biasa. --}}
+    @if (auth()->check() && auth()->user()->isAdmin())
         <div class="min-h-screen lg:flex">
             <aside class="admin-sidebar">
                 <div class="brand-wrap">
@@ -39,7 +40,7 @@
                     </a>
 
                     <p class="sidebar-label mt-6">Transaksi</p>
-                    <a class="sidebar-link {{ request()->routeIs('admin.reports.*') ? 'active' : '' }}" href="{{ route('admin.reports.index') }}">
+                    <a class="sidebar-link {{ request()->routeIs('admin.reports', 'admin.reports.*') ? 'active' : '' }}" href="{{ route('admin.reports') }}">
                         <span class="nav-icon">◫</span><span>Laporan</span>
                     </a>
                 </nav>
@@ -79,8 +80,9 @@
             </div>
         </div>
     @else
+        @include('partials.navbar')
         @yield('content')
-    @endauth
+    @endif
 
     @stack('scripts')
 </body>

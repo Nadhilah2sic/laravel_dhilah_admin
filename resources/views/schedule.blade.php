@@ -22,6 +22,10 @@
                     @endif
                 </div>
 
+                @if ($doctor->bio)
+                    <p class="mt-3 text-xs leading-relaxed text-slate-500">{{ $doctor->bio }}</p>
+                @endif
+
                 <table class="mt-4 w-full text-sm">
                     @forelse ($doctor->schedules as $s)
                         <tr class="border-t border-slate-100">

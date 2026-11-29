@@ -56,7 +56,7 @@
                 <div class="field">
                     <label for="email">Email admin</label>
                     <div class="input-wrap @error('email') error @enderror">
-                        <input id="email" type="email" name="email" value="{{ old('email') }}" placeholder="admin@khpvet.id" autocomplete="username" required autofocus>
+                        <input id="email" type="email" name="email" value="{{ old('email') }}" placeholder="admin@khpvet.test" autocomplete="username" required autofocus>
                         <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
                     </div>
                     @error('email')<p class="error-text">{{ $message }}</p>@enderror
