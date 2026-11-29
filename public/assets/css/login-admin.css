@@ -1,0 +1,67 @@
+@font-face { font-family: 'Jakarta'; src: url('../fonts/jakarta.ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Jakarta', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; background: #eef4fd; color: #1e293b; -webkit-font-smoothing: antialiased; min-height: 100vh; }
+a { text-decoration: none; color: inherit; }
+button, input { font: inherit; }
+svg { display: block; }
+
+.login-wrap { display: grid; grid-template-columns: 2fr 3fr; min-height: 100vh; }
+
+/* Panel kiri */
+.login-left { background: #0f3057; color: #fff; padding: 52px; display: flex; flex-direction: column; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 16px; }
+.brand-logo { width: 56px; height: 56px; border-radius: 12px; background: #fff; overflow: hidden; display: grid; place-items: center; flex: none; }
+.brand-logo img { width: 100%; height: 100%; object-fit: contain; }
+.brand-name { font-size: 20px; font-weight: 600; }
+.badge-internal { display: flex; align-items: center; gap: 8px; color: #5eead4; font-size: 11px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; }
+.badge-internal svg { width: 18px; height: 18px; }
+.headline { margin-top: 20px; max-width: 390px; font-size: 34px; line-height: 1.2; font-weight: 800; letter-spacing: -.02em; }
+.sub { margin-top: 24px; max-width: 390px; font-size: 13px; line-height: 1.65; color: #cbd5e1; }
+.paw { width: 72px; height: 72px; color: rgba(45, 212, 191, .7); margin-bottom: 56px; }
+.copy { font-size: 12px; color: #cbd5e1; }
+
+/* Panel kanan */
+.login-right { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 16px; }
+.mobile-brand { display: none; align-items: center; gap: 12px; margin-bottom: 24px; }
+.mobile-brand .brand-logo { width: 44px; height: 44px; box-shadow: 0 0 0 1px #e2e8f0; }
+.mobile-brand span { font-size: 18px; font-weight: 700; }
+
+.card { width: 100%; max-width: 488px; background: #fff; border-radius: 16px; padding: 26px; box-shadow: 0 8px 30px rgba(30, 64, 120, .08); }
+.card h2 { font-size: 20px; font-weight: 600; color: #0f172a; }
+.card .lead { margin: 4px 0 24px; font-size: 13px; color: #94a3b8; }
+
+.alert { background: #fff1f2; color: #b4233c; border: 1px solid #ffd6dc; border-radius: 8px; padding: 10px 12px; font-size: 12px; margin-bottom: 16px; }
+.field { margin-bottom: 20px; }
+.field label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 500; color: #334155; }
+.input-wrap { position: relative; }
+.input-wrap input { width: 100%; border: 1px solid #e2e8f0; border-radius: 8px; padding: 11px 40px 11px 12px; font-size: 13px; color: #1e293b; background: #fff; outline: none; transition: .15s; }
+.input-wrap input::placeholder { color: #94a3b8; }
+.input-wrap input:focus { border-color: #60a5fa; box-shadow: 0 0 0 3px rgba(147, 197, 253, .35); }
+.input-wrap.error input { border-color: #f87171; }
+.input-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: #64748b; }
+button.input-icon { background: none; border: 0; cursor: pointer; padding: 0; width: 18px; height: 18px; }
+button.input-icon:hover { color: #334155; }
+.input-icon svg { width: 100%; height: 100%; }
+.hidden { display: none !important; }
+.error-text { margin-top: 4px; font-size: 12px; color: #dc2626; }
+
+.forgot { text-align: right; margin: -6px 0 18px; }
+.forgot a { font-size: 12px; font-weight: 600; color: #0f766e; }
+.forgot a:hover { text-decoration: underline; }
+
+.btn-login { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #3b82f6; color: #fff; border: 0; border-radius: 6px; padding: 11px 16px; font-size: 13px; font-weight: 600; cursor: pointer; transition: .15s; }
+.btn-login:hover { background: #2563eb; }
+.btn-login:focus-visible { outline: 0; box-shadow: 0 0 0 3px rgba(147, 197, 253, .6); }
+.btn-login svg { width: 16px; height: 16px; }
+
+.info { margin-top: 24px; display: flex; gap: 12px; align-items: flex-start; background: #eff6ff; border-radius: 8px; padding: 14px 16px; }
+.info svg { width: 18px; height: 18px; color: #3b82f6; flex: none; margin-top: 2px; }
+.info strong { display: block; font-size: 13px; font-weight: 600; color: #1e293b; }
+.info span { display: block; margin-top: 2px; font-size: 12px; color: #64748b; }
+.help { margin-top: 24px; font-size: 12px; color: #64748b; }
+
+@media (max-width: 1023px) {
+    .login-wrap { grid-template-columns: 1fr; }
+    .login-left { display: none; }
+    .mobile-brand { display: flex; }
+}
