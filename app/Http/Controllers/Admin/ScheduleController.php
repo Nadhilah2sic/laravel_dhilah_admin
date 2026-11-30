@@ -75,6 +75,26 @@ class ScheduleController extends Controller
         return redirect()->route('admin.schedules.index')->with('success', 'Jadwal praktik berhasil ditambahkan.');
     }
 
+    public function destroy(DoctorSchedule $schedule)
+    {
+        // Jangan hapus jadwal bila masih ada kunjungan (menunggu / disetujui)
+        // pada hari praktik tersebut di tanggal yang akan datang.
+        $hasUpcoming = Booking::where('doctor_id', $schedule->doctor_id)
+            ->whereIn('status', Booking::ACTIVE_STATUSES)
+            ->whereDate('booking_date', '>=', Carbon::today()->toDateString())
+            ->get(['booking_date'])
+            ->contains(fn (Booking $b) => $b->booking_date->dayOfWeek === (int) $schedule->day_of_week);
+
+        if ($hasUpcoming) {
+            return back()->with('error', 'Jadwal tidak dapat dihapus karena masih ada kunjungan yang menunggu atau sudah disetujui pada hari tersebut.');
+        }
+
+        $label = $schedule->doctor->name.' ('.$schedule->day_name.')';
+        $schedule->delete();
+
+        return back()->with('success', "Jadwal praktik {$label} berhasil dihapus.");
+    }
+
     /**
      * Susun data satu baris tabel: tanggal praktik terdekat, kuota, dan status.
      */

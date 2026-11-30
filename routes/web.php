@@ -97,6 +97,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('jadwal', [Admin\ScheduleController::class, 'index'])->name('schedules.index');
         Route::get('jadwal/tambah', [Admin\ScheduleController::class, 'create'])->name('schedules.create');
         Route::post('jadwal', [Admin\ScheduleController::class, 'store'])->name('schedules.store');
+        Route::delete('jadwal/{schedule}', [Admin\ScheduleController::class, 'destroy'])->name('schedules.destroy');
 
         // CRUD dokter + jadwal praktik (hasilnya tampil di halaman Guest)
         Route::get('dokter', [Admin\DoctorController::class, 'index'])->name('doctors.index');
