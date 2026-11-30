@@ -19,7 +19,9 @@ use Illuminate\Support\Facades\Route;
 | Data dokter yang dikelola admin (tambah / ubah / hapus) tampil di sini:
 | beranda menampilkan 3 dokter aktif, "Jadwal Dokter" menampilkan semuanya.
 */
-Route::get('/', [HomeController::class, 'index'])->name('home');
+// Halaman beranda publik "Sahabat sehat untuk setiap anabul" sudah dihapus
+// karena bukan bagian dari tampilan admin. Alamat "/" langsung ke login admin.
+Route::redirect('/', '/admin/masuk')->name('home');
 Route::get('/jadwal-dokter', [HomeController::class, 'schedule'])->name('schedule');
 Route::get('/home', fn () => redirect()->route('home'));
 
