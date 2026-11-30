@@ -13,7 +13,8 @@ return new class extends Migration
             $table->string('code', 20)->unique();            // BK-2026-0001
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->foreignId('pet_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('doctor_id')->constrained()->cascadeOnDelete();
+            // doctors berada di database admin, jadi tanpa foreign key lintas database.
+            $table->unsignedBigInteger('doctor_id');
             $table->date('booking_date');
             $table->time('booking_time');
             $table->text('complaint');
@@ -32,7 +33,7 @@ return new class extends Migration
         Schema::create('ratings', function (Blueprint $table) {
             $table->id();
             $table->foreignId('booking_id')->unique()->constrained()->cascadeOnDelete();
-            $table->foreignId('doctor_id')->constrained()->cascadeOnDelete();
+            $table->unsignedBigInteger('doctor_id')->index(); // dokter ada di database admin
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->unsignedTinyInteger('stars');
             $table->text('comment')->nullable();
