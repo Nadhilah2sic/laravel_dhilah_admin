@@ -83,14 +83,14 @@ Route::middleware(['auth', 'role:owner'])->group(function () {
 | ADMIN KLINIK - /admin
 |--------------------------------------------------------------------------
 | Halaman login admin (/admin/masuk) terbuka untuk umum; semua halaman lain
-| wajib login sebagai admin (middleware auth + role:admin).
+| wajib login sebagai admin (middleware auth:admin, tabel admins di database admin).
 */
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('masuk', [Admin\AdminAuthController::class, 'showLogin'])->name('login');
     Route::post('masuk', [Admin\AdminAuthController::class, 'login'])->name('login.store');
     Route::post('keluar', [Admin\AdminAuthController::class, 'logout'])->name('logout');
 
-    Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::middleware('auth:admin')->group(function () {
         Route::get('/', [Admin\DashboardController::class, 'index'])->name('dashboard');
 
         // Kelola jadwal praktik dokter (halaman setelah dashboard)
@@ -131,7 +131,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 // Tampilan dashboard admin versi statis (desain). Namanya dipertahankan karena
 // masih dipakai oleh view admin/klinik/dashboard dan config/admin_menu.php.
 Route::get('/admin/ringkasan', [DashboardController::class, 'index'])
-    ->middleware(['auth', 'role:admin'])
+    ->middleware('auth:admin')
     ->name('dashboard.index');
 
 /*

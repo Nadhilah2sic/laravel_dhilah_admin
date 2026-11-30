@@ -8,7 +8,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 @php
-    $user = auth()->user();
+    $user = auth('admin')->user();
     $pendingCount = \App\Models\Booking::where('status', 'pending')->count();
 
     $menu = [
@@ -58,7 +58,7 @@
             @endforeach
         </nav>
 
-        <form method="POST" action="{{ route('logout') }}" class="border-t border-white/10 pt-3">
+        <form method="POST" action="{{ route('admin.logout') }}" class="border-t border-white/10 pt-3">
             @csrf
             <button class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/10 hover:text-white">
                 <x-icon name="logout" class="h-4 w-4" /> Keluar

@@ -61,21 +61,15 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        if ($request->user()->isAdmin()) {
-            return redirect()->intended(route('admin.dashboard'));
-        }
-
         return redirect()->intended(route('dashboard'));
     }
 
     public function logout(Request $request)
     {
-        $wasAdmin = $request->user()?->isAdmin();
-
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route($wasAdmin ? 'admin.login' : 'home');
+        return redirect()->route('home');
     }
 }

@@ -23,7 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
             : route('login'));
 
         // Pengguna yang sudah login tidak perlu membuka halaman login/daftar lagi.
-        $middleware->redirectUsersTo(fn () => auth()->user()?->isAdmin()
+        $middleware->redirectUsersTo(fn () => auth('admin')->check()
             ? route('admin.dashboard')
             : route('dashboard'));
     })

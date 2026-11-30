@@ -10,12 +10,12 @@ class DashboardController extends Controller
     public function index()
     {
         // Hanya admin yang sudah login yang boleh membuka dashboard
-        if (! Auth::check()) {
+        if (! Auth::guard('admin')->check()) {
             return redirect()->route('admin.login');
         }
 
         $now   = Carbon::now()->locale('id');
-        $user  = Auth::user();
+        $user  = Auth::guard('admin')->user();
 
         // Inisial nama untuk avatar (maks. 2 huruf)
         $initials = collect(preg_split('/\s+/', trim($user->name)))
