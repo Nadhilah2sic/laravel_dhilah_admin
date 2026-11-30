@@ -207,7 +207,7 @@ class BookingController extends Controller
             'pet_id' => ['required'],
             'new_pet_name' => ['nullable', 'required_if:pet_id,new', 'string', 'max:100'],
             'new_pet_species' => ['nullable', 'required_if:pet_id,new', Rule::in(Pet::SPECIES)],
-            'doctor_id' => ['required', Rule::exists('doctors', 'id')],
+            'doctor_id' => ['required', Rule::exists(Doctor::class, 'id')],
             'booking_date' => array_filter([
                 'required', 'date',
                 // Booking aktif baru tidak boleh di masa lalu; riwayat lama (selesai dsb.) boleh.

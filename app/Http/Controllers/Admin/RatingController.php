@@ -13,7 +13,7 @@ class RatingController extends Controller
     {
         $doctorId = $request->integer('dokter') ?: null;
 
-        $doctors = Doctor::withAvg('ratings', 'stars')->withCount('ratings')->orderBy('name')->get();
+        $doctors = Doctor::withRatingStats(Doctor::orderBy('name')->get());
 
         $distribution = Rating::selectRaw('stars, COUNT(*) as c')->groupBy('stars')->pluck('c', 'stars');
         $total = (int) $distribution->sum();

@@ -10,7 +10,7 @@ class DoctorController extends Controller
 {
     public function index()
     {
-        $doctors = Doctor::with('schedules')->withAvg('ratings', 'stars')->withCount('ratings')->orderBy('name')->get();
+        $doctors = Doctor::withRatingStats(Doctor::with('schedules')->orderBy('name')->get());
 
         return view('admin.doctors.index', compact('doctors'));
     }

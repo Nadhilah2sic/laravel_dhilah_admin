@@ -2,11 +2,15 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Doctor extends Model
 {
+    /** Dokter & jadwalnya disimpan di database ADMIN (khp_vet_admin). */
+    protected $connection = 'admin';
+
     protected $fillable = ['name', 'specialization', 'bio', 'is_active'];
 
     protected function casts(): array
@@ -32,6 +36,28 @@ class Doctor extends Model
     public function ratings(): HasMany
     {
         return $this->hasMany(Rating::class);
+    }
+
+    /**
+     * Tempelkan rata-rata rating (ratings_avg_stars) dan jumlah ulasan (ratings_count)
+     * ke daftar dokter. Rating ada di database pelanggan, sedangkan dokter di database
+     * admin, jadi withAvg()/withCount() (subquery lintas database) tidak bisa dipakai.
+     */
+    public static function withRatingStats(Collection $doctors): Collection
+    {
+        $stats = Rating::selectRaw('doctor_id, AVG(stars) as avg_stars, COUNT(*) as total')
+            ->whereIn('doctor_id', $doctors->pluck('id'))
+            ->groupBy('doctor_id')
+            ->get()
+            ->keyBy('doctor_id');
+
+        foreach ($doctors as $doctor) {
+            $row = $stats->get($doctor->id);
+            $doctor->setAttribute('ratings_avg_stars', $row ? (float) $row->avg_stars : null);
+            $doctor->setAttribute('ratings_count', $row ? (int) $row->total : 0);
+        }
+
+        return $doctors;
     }
 
     public function scopeActive($query)
