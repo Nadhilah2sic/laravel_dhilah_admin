@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Admin;
 use App\Models\Doctor;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -22,7 +23,7 @@ class AdminLoginAndGuestTest extends TestCase
     private function makeAdmin(): User
     {
         // Kata sandi bawaan UserFactory adalah "password".
-        return User::factory()->create(['role' => 'admin', 'email' => 'admin@khpvet.test']);
+        return Admin::factory()->create(['email' => 'admin@khpvet.test']);
     }
 
     public function test_halaman_login_admin_dapat_dibuka(): void
@@ -39,7 +40,7 @@ class AdminLoginAndGuestTest extends TestCase
             'password' => 'password',
         ])->assertRedirect(route('admin.dashboard'));
 
-        $this->assertAuthenticatedAs($admin);
+        $this->assertAuthenticatedAs($admin, 'admin');
         $this->get(route('admin.dashboard'))->assertOk();
     }
 
@@ -52,7 +53,7 @@ class AdminLoginAndGuestTest extends TestCase
             'password' => 'salah-total',
         ])->assertSessionHasErrors('email');
 
-        $this->assertGuest();
+        $this->assertGuest('admin');
     }
 
     public function test_pemilik_hewan_tidak_bisa_masuk_lewat_form_admin(): void
@@ -62,9 +63,11 @@ class AdminLoginAndGuestTest extends TestCase
         $this->post(route('admin.login.store'), [
             'email' => 'pemilik@khpvet.test',
             'password' => 'password',
-        ])->assertRedirect(route('admin.login'));
+        ])->assertSessionHasErrors('email');
 
-        $this->assertGuest();
+        // Akun pelanggan ada di database lain, jadi tidak dikenali oleh login admin.
+        $this->assertGuest('admin');
+        $this->assertGuest('web');
     }
 
     public function test_tamu_yang_membuka_halaman_admin_diarahkan_ke_login_admin(): void
@@ -78,7 +81,7 @@ class AdminLoginAndGuestTest extends TestCase
         $admin = $this->makeAdmin();
 
         // 1. TAMBAH di admin -> muncul di halaman Guest
-        $this->actingAs($admin)->post(route('admin.doctors.store'), [
+        $this->actingAs($admin, 'admin')->post(route('admin.doctors.store'), [
             'name' => 'drh. Uji Tambah',
             'specialization' => 'Dokter Umum',
             'bio' => 'Bio dokter uji.',
@@ -90,7 +93,7 @@ class AdminLoginAndGuestTest extends TestCase
         $doctor = Doctor::where('name', 'drh. Uji Tambah')->firstOrFail();
 
         $this->post(route('admin.logout'));
-        $this->assertGuest();
+        $this->assertGuest('admin');
 
         $this->get(route('schedule'))
             ->assertOk()
@@ -99,7 +102,7 @@ class AdminLoginAndGuestTest extends TestCase
             ->assertSee('Senin');
 
         // 2. UBAH di admin -> halaman Guest ikut berubah
-        $this->actingAs($admin)->put(route('admin.doctors.update', $doctor), [
+        $this->actingAs($admin, 'admin')->put(route('admin.doctors.update', $doctor), [
             'name' => 'drh. Uji Ubah',
             'specialization' => 'Dokter Umum',
             'bio' => 'Bio sudah diganti.',
@@ -118,8 +121,8 @@ class AdminLoginAndGuestTest extends TestCase
             ->assertDontSee('drh. Uji Tambah');
 
         // 3. HAPUS di admin -> hilang dari halaman Guest
-        $this->actingAs($admin)->delete(route('admin.doctors.destroy', $doctor))->assertRedirect();
-        $this->assertDatabaseMissing('doctors', ['id' => $doctor->id]);
+        $this->actingAs($admin, 'admin')->delete(route('admin.doctors.destroy', $doctor))->assertRedirect();
+        $this->assertDatabaseMissing('doctors', ['id' => $doctor->id], 'admin');
 
         $this->post(route('admin.logout'));
 

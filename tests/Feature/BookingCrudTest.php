@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Admin;
 use App\Models\Booking;
 use App\Models\Doctor;
 use App\Models\Pet;
@@ -39,11 +40,11 @@ class BookingCrudTest extends TestCase
     public function test_admin_dapat_menambah_booking(): void
     {
         $doctor = $this->makeDoctor();
-        $admin = User::factory()->create(['role' => 'admin']);
+        $admin = Admin::factory()->create();
         $owner = User::factory()->create(['role' => 'owner']);
         $date = now()->addDays(2)->toDateString();
 
-        $this->actingAs($admin)->get(route('admin.bookings.create'))->assertOk();
+        $this->actingAs($admin, 'admin')->get(route('admin.bookings.create'))->assertOk();
 
         $this->post(route('admin.bookings.store'), [
             'user_id' => $owner->id, 'pet_id' => 'new', 'new_pet_name' => 'Bruno', 'new_pet_species' => 'Anjing',
@@ -61,11 +62,11 @@ class BookingCrudTest extends TestCase
     public function test_admin_tidak_bisa_double_booking_jam_yang_sama(): void
     {
         $doctor = $this->makeDoctor();
-        $admin = User::factory()->create(['role' => 'admin']);
+        $admin = Admin::factory()->create();
         $owner = User::factory()->create(['role' => 'owner']);
         $existing = $this->makeBooking($owner, $doctor, 'pending', '10:00');
 
-        $this->actingAs($admin)->post(route('admin.bookings.store'), [
+        $this->actingAs($admin, 'admin')->post(route('admin.bookings.store'), [
             'user_id' => $owner->id, 'pet_id' => $existing->pet_id, 'doctor_id' => $doctor->id,
             'booking_date' => $existing->booking_date->toDateString(), 'booking_time' => '10:00',
             'complaint' => 'Cek', 'status' => 'pending',
@@ -77,12 +78,12 @@ class BookingCrudTest extends TestCase
     public function test_admin_tidak_bisa_memakai_hewan_milik_orang_lain(): void
     {
         $doctor = $this->makeDoctor();
-        $admin = User::factory()->create(['role' => 'admin']);
+        $admin = Admin::factory()->create();
         $ownerA = User::factory()->create(['role' => 'owner']);
         $ownerB = User::factory()->create(['role' => 'owner']);
         $petB = Pet::create(['user_id' => $ownerB->id, 'name' => 'Luna', 'species' => 'Kucing']);
 
-        $this->actingAs($admin)->post(route('admin.bookings.store'), [
+        $this->actingAs($admin, 'admin')->post(route('admin.bookings.store'), [
             'user_id' => $ownerA->id, 'pet_id' => $petB->id, 'doctor_id' => $doctor->id,
             'booking_date' => now()->addDays(2)->toDateString(), 'booking_time' => '09:00',
             'complaint' => 'Cek', 'status' => 'pending',
@@ -92,11 +93,11 @@ class BookingCrudTest extends TestCase
     public function test_admin_dapat_mengubah_booking_termasuk_jam_sendiri(): void
     {
         $doctor = $this->makeDoctor();
-        $admin = User::factory()->create(['role' => 'admin']);
+        $admin = Admin::factory()->create();
         $owner = User::factory()->create(['role' => 'owner']);
         $b = $this->makeBooking($owner, $doctor, 'pending', '10:00');
 
-        $this->actingAs($admin)->get(route('admin.bookings.edit', $b))->assertOk();
+        $this->actingAs($admin, 'admin')->get(route('admin.bookings.edit', $b))->assertOk();
 
         // Jam tetap sama (tidak bentrok dengan dirinya sendiri), keluhan & status berubah.
         $this->put(route('admin.bookings.update', $b), [
@@ -122,7 +123,7 @@ class BookingCrudTest extends TestCase
     public function test_status_selesai_wajib_catatan_dokter_dan_tolak_wajib_alasan(): void
     {
         $doctor = $this->makeDoctor();
-        $admin = User::factory()->create(['role' => 'admin']);
+        $admin = Admin::factory()->create();
         $owner = User::factory()->create(['role' => 'owner']);
         $b = $this->makeBooking($owner, $doctor);
         $base = [
@@ -130,7 +131,7 @@ class BookingCrudTest extends TestCase
             'booking_date' => $b->booking_date->toDateString(), 'booking_time' => '10:00', 'complaint' => 'Cek',
         ];
 
-        $this->actingAs($admin)->put(route('admin.bookings.update', $b), $base + ['status' => 'completed'])
+        $this->actingAs($admin, 'admin')->put(route('admin.bookings.update', $b), $base + ['status' => 'completed'])
             ->assertSessionHasErrors('doctor_notes');
         $this->put(route('admin.bookings.update', $b), $base + ['status' => 'rejected'])
             ->assertSessionHasErrors('admin_message');
@@ -142,11 +143,11 @@ class BookingCrudTest extends TestCase
     public function test_admin_dapat_menghapus_booking(): void
     {
         $doctor = $this->makeDoctor();
-        $admin = User::factory()->create(['role' => 'admin']);
+        $admin = Admin::factory()->create();
         $owner = User::factory()->create(['role' => 'owner']);
         $b = $this->makeBooking($owner, $doctor, 'approved');
 
-        $this->actingAs($admin)->delete(route('admin.bookings.destroy', $b))
+        $this->actingAs($admin, 'admin')->delete(route('admin.bookings.destroy', $b))
             ->assertRedirect(route('admin.bookings.index'));
         $this->assertDatabaseMissing('bookings', ['id' => $b->id]);
     }
@@ -157,7 +158,7 @@ class BookingCrudTest extends TestCase
         $owner = User::factory()->create(['role' => 'owner']);
         $b = $this->makeBooking($owner, $doctor);
 
-        $this->actingAs($owner)->delete(route('admin.bookings.destroy', $b))->assertRedirect(route('dashboard'));
+        $this->actingAs($owner)->delete(route('admin.bookings.destroy', $b))->assertRedirect(route('admin.login'));
         $this->assertDatabaseHas('bookings', ['id' => $b->id]);
     }
 
@@ -250,9 +251,9 @@ class BookingCrudTest extends TestCase
 
     public function test_crud_dokter_admin(): void
     {
-        $admin = User::factory()->create(['role' => 'admin']);
+        $admin = Admin::factory()->create();
 
-        $this->actingAs($admin)->post(route('admin.doctors.store'), [
+        $this->actingAs($admin, 'admin')->post(route('admin.doctors.store'), [
             'name' => 'drh. Baru', 'specialization' => 'Umum', 'slot_minutes' => 30, 'is_active' => 1,
             'schedule' => [1 => ['active' => 1, 'start' => '09:00', 'end' => '12:00']],
         ])->assertRedirect(route('admin.doctors.index'));
@@ -265,6 +266,6 @@ class BookingCrudTest extends TestCase
         $this->assertSame('drh. Ubah', $d->fresh()->name);
 
         $this->delete(route('admin.doctors.destroy', $d))->assertRedirect();
-        $this->assertDatabaseMissing('doctors', ['id' => $d->id]);
+        $this->assertDatabaseMissing('doctors', ['id' => $d->id], 'admin');
     }
 }
