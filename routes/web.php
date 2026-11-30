@@ -93,6 +93,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware(['auth', 'role:admin'])->group(function () {
         Route::get('/', [Admin\DashboardController::class, 'index'])->name('dashboard');
 
+        // Kelola jadwal praktik dokter (halaman setelah dashboard)
+        Route::get('jadwal', [Admin\ScheduleController::class, 'index'])->name('schedules.index');
+
         // CRUD dokter + jadwal praktik (hasilnya tampil di halaman Guest)
         Route::get('dokter', [Admin\DoctorController::class, 'index'])->name('doctors.index');
         Route::get('dokter/tambah', [Admin\DoctorController::class, 'create'])->name('doctors.create');
