@@ -8,6 +8,7 @@ use App\Models\Doctor;
 use App\Models\DoctorSchedule;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 /**
  * Halaman "Kelola Jadwal Dokter" (menu Manajemen > Jadwal Dokter).
@@ -33,6 +34,45 @@ class ScheduleController extends Controller
             'doctors' => Doctor::orderBy('name')->get(['id', 'name']),
             'filters' => ['dokter' => $doctorId, 'status' => $status],
         ]);
+    }
+
+    public function create()
+    {
+        return view('admin.schedules.create', [
+            'doctors' => Doctor::active()->orderBy('name')->get(['id', 'name', 'specialization']),
+        ]);
+    }
+
+    public function store(Request $request)
+    {
+        $data = $request->validate([
+            'doctor_id' => ['required', Rule::exists('doctors', 'id')],
+            'day_of_week' => ['required', 'integer', Rule::in(array_keys(Doctor::DAYS))],
+            'start_time' => ['required', 'date_format:H:i'],
+            'end_time' => ['required', 'date_format:H:i', 'after:start_time'],
+            'slot_minutes' => ['required', 'integer', Rule::in([15, 20, 30, 45, 60])],
+        ], [
+            'doctor_id.required' => 'Pilih dokter terlebih dahulu.',
+            'day_of_week.required' => 'Pilih hari praktik.',
+            'start_time.required' => 'Jam mulai wajib diisi.',
+            'end_time.required' => 'Jam selesai wajib diisi.',
+            'end_time.after' => 'Jam selesai harus setelah jam mulai.',
+        ]);
+
+        // Satu dokter hanya boleh punya satu jadwal per hari (unique di database).
+        $exists = DoctorSchedule::where('doctor_id', $data['doctor_id'])
+            ->where('day_of_week', $data['day_of_week'])
+            ->exists();
+
+        if ($exists) {
+            return back()->withInput()->withErrors([
+                'day_of_week' => 'Dokter ini sudah punya jadwal pada hari tersebut.',
+            ]);
+        }
+
+        DoctorSchedule::create($data);
+
+        return redirect()->route('admin.schedules.index')->with('success', 'Jadwal praktik berhasil ditambahkan.');
     }
 
     /**

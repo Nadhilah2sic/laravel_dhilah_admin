@@ -156,3 +156,13 @@ td .actions { display: flex; align-items: center; gap: 4px; }
 .alert-error { background: #fee2e2; color: #991b1b; }
 .alert ul { padding-left: 18px; }
 @media (max-width: 800px) { .filters { grid-template-columns: 1fr; } }
+
+/* ---------- Tombol & form tambah jadwal ---------- */
+.btn-add { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 8px; padding: 11px 18px; font-size: 13px; font-weight: 600; background: var(--blue); color: #fff; cursor: pointer; white-space: nowrap; box-shadow: 0 7px 16px rgba(8,127,130,.16); transition: .15s; }
+.btn-add:hover { background: var(--blue-d); }
+.btn-add .ic { width: 16px; height: 16px; }
+.form-card { padding: 26px; max-width: 760px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.form-grid .full { grid-column: 1 / -1; }
+.form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 26px; }
+@media (max-width: 800px) { .form-grid { grid-template-columns: 1fr; } }

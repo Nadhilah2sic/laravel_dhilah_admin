@@ -8,6 +8,10 @@
             <h1>Kelola Jadwal Dokter</h1>
             <p>Atur waktu praktik dan kapasitas kunjungan setiap dokter.</p>
         </div>
+        <a href="{{ route('admin.schedules.create') }}" class="btn-add">
+            Tambah Jadwal
+            <svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </a>
     </div>
 
     @if (session('success'))
