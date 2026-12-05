@@ -28,6 +28,16 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    /*
+    | Koneksi Pengguna -> Admin.
+    | Pengguna : isi ADMIN_API_URL (mis. http://127.0.0.1:8001/api) agar booking dikirim ke Admin.
+    | Admin    : isi ADMIN_API_TOKEN bila ingin API dilindungi token (samakan di kedua .env).
+    */
+    'admin_api' => [
+        'url' => env('ADMIN_API_URL'),
+        'token' => env('ADMIN_API_TOKEN'),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

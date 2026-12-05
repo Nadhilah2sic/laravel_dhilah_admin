@@ -11,6 +11,13 @@ class UserCrudTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actingAs(\App\Models\User::factory()->create(['role' => 'admin']));
+    }
+
     public function test_index_and_create_pages_render_with_sidebar_menu(): void
     {
         User::factory()->create(['name' => 'Budi', 'email' => 'budi@example.com']);
@@ -54,7 +61,7 @@ class UserCrudTest extends TestCase
           ->assertSee('Email sudah digunakan.')
           ->assertDontSee('value="pendek"', false);
 
-        $this->assertDatabaseCount('users', 1);
+        $this->assertDatabaseCount('users', 2); // admin yang login + 'ada@example.com'
     }
 
     public function test_update_without_password_keeps_old_hash(): void

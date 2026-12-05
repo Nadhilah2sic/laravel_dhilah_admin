@@ -89,7 +89,7 @@
                     <h1>Dashboard Klinik</h1>
                     <p>{{ $today }} · Ringkasan aktivitas klinik hari ini.</p>
                 </div>
-                <a href="#" class="btn-outline">
+                <a href="{{ route('admin.schedules.index') }}" class="btn-outline">
                     Lihat Laporan
                     <svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
                 </a>
@@ -172,7 +172,7 @@
                     </div>
                     <div class="big">{{ $pending }} booking</div>
                     <p class="hint">Verifikasi data sebelum jadwal kunjungan dimulai.</p>
-                    <a href="#" class="btn-primary">
+                    <a href="{{ route('admin.verification') }}" class="btn-primary">
                         Periksa Booking
                         <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </a>
@@ -206,13 +206,13 @@
                                         <div class="meta">{{ $b['jam'] }}</div>
                                     </td>
                                     <td><span class="pill pill-{{ $b['tone'] }}">{{ $b['status'] }}</span></td>
-                                    <td><a href="#" class="act">Periksa →</a></td>
+                                    <td><a href="{{ route('admin.verification') }}" class="act">Periksa →</a></td>
                                 </tr>
                             @endforeach
                         </tbody>
                     </table>
                 </div>
-                <a href="#" class="all-link">Lihat semua booking →</a>
+                <a href="{{ route('admin.verification') }}" class="all-link">Lihat semua booking →</a>
             </section>
         </main>
     </div>

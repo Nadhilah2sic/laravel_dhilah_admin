@@ -10,6 +10,7 @@ use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\PetController;
 use App\Http\Controllers\QuestionController;
 use App\Http\Controllers\RatingController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -165,4 +166,9 @@ Route::post('question/store', [QuestionController::class, 'store'])
 Route::get('/question', [QuestionController::class, 'index'])
     ->name('question.index');
 
-Route::resource('pelanggan', PelangganController::class);
+// Modul praktikum (menu sidebar "Pelanggan" & "User" di config/admin_menu.php).
+// Hanya admin yang boleh membuka, karena mengelola data akun & pelanggan.
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::resource('pelanggan', PelangganController::class);
+    Route::resource('user', UserController::class);
+});

@@ -166,3 +166,70 @@ td .actions { display: flex; align-items: center; gap: 4px; }
 .form-grid .full { grid-column: 1 / -1; }
 .form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 26px; }
 @media (max-width: 800px) { .form-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Verifikasi Booking ---------- */
+.verification-head { margin-bottom: 20px; }
+.verification-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-bottom:16px; }
+.v-stat { min-height:126px; padding:20px; display:flex; justify-content:space-between; align-items:flex-start; }
+.v-stat p { color:var(--muted); font-size:13px; margin:0; }
+.v-stat strong { display:block; color:#0f2a4a; font-size:30px; line-height:1.1; margin:8px 0 7px; }
+.v-stat span:not(.v-icon) { display:block; color:var(--soft); font-size:11px; }
+.v-icon { width:42px; height:42px; border-radius:11px; display:grid; place-items:center; }
+.v-icon .ic { width:20px; height:20px; }
+.v-icon-amber { background:#fff0d9; color:#dc8d16; }
+.v-icon-red { background:#ffe5e7; color:#d43b52; }
+.v-icon-teal { background:#d9faf4; color:#0b8e83; }
+.verification-filter-card { padding:22px 24px 18px; }
+.verification-filters { display:grid; grid-template-columns:1.1fr 1.1fr 1.1fr auto; gap:16px; align-items:end; }
+.field-with-icon { position:relative; }
+.field-with-icon .ic { position:absolute; left:12px; top:50%; transform:translateY(-50%); width:17px; height:17px; color:#94a3b8; pointer-events:none; }
+.field-with-icon input { padding-left:38px !important; }
+.verification-filters .field input, .verification-filters .field select { height:44px; }
+.verification-filter-submit .btn-add { height:44px; }
+.verification-tabs { display:flex; gap:28px; border-bottom:1px solid #e5eaf0; margin-top:22px; }
+.verification-tabs a { padding:0 0 12px; color:#718096; font-size:13px; font-weight:500; border-bottom:2px solid transparent; }
+.verification-tabs a.active { color:#087f82; border-bottom-color:#087f82; font-weight:700; }
+.verification-table-wrap { margin-top:0; }
+.verification-table { min-width:780px; }
+.verification-table thead th { padding:12px 14px; }
+.verification-table tbody td { padding:17px 14px; }
+.verification-table .pill { font-size:11px; }
+.verification-table .act { color:#087f82; font-weight:700; font-size:12px; white-space:nowrap; }
+.verification-foot { padding:0 0 2px; }
+.verification-note { display:flex; gap:12px; margin:20px 4px 0; color:var(--muted); font-size:11px; align-items:flex-start; }
+.verification-note .ic { color:#087f82; width:18px; height:18px; margin-top:1px; }
+.verification-note strong { display:block; color:#0f172a; font-size:12px; margin-bottom:3px; }
+.verification-note span { display:block; }
+@media (max-width: 1050px) { .verification-filters { grid-template-columns:1fr 1fr; } .verification-filter-submit { grid-column:1 / -1; } }
+@media (max-width: 800px) { .verification-stats { grid-template-columns:1fr; } .verification-filters { grid-template-columns:1fr; } .verification-filter-submit { grid-column:auto; } .verification-tabs { gap:18px; overflow:auto; } }
+
+
+/* ---------- Final target palette: KHP Vet reference screenshot ---------- */
+:root {
+    --navy: #0f3057;
+    --blue: #3b82f6;
+    --blue-d: #2563eb;
+    --teal: #14b8a6;
+    --teal-d: #0f766e;
+    --bg: #eff6ff;
+    --line: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
+    --soft: #94a3b8;
+}
+body { background: #eff6ff; color: #1e293b; }
+.sidebar { background: #0f3057; box-shadow: none; }
+.menu-label { color: #8aa5c4; }
+.menu a, .menu button { color: #cbd5e1; }
+.menu a:hover, .menu button:hover { background: rgba(255,255,255,.08); color: #fff; }
+.menu a.active { background: #3b82f6; box-shadow: 0 8px 18px rgba(37,99,235,.25); }
+.topbar { border-bottom-color: #e2e8f0; box-shadow: none; }
+.card { border-color: #e2e8f0; box-shadow: 0 2px 8px rgba(15,48,87,.03); }
+.btn-primary, .btn-add { background: #3b82f6; box-shadow: 0 7px 16px rgba(37,99,235,.16); }
+.btn-primary:hover, .btn-add:hover { background: #2563eb; }
+.verification-tabs a.active { color: #0f766e; border-bottom-color: #0f766e; }
+.verification-table .act, td a.act, .all-link { color: #0f766e; }
+.verification-note .ic { color: #3b82f6; }
+.info-note .ic { color: #3b82f6; }
+.icon-edit { color: #0891b2; }
+.icon-edit:hover { background: #cffafe; }

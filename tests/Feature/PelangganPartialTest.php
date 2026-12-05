@@ -10,6 +10,13 @@ class PelangganPartialTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actingAs(\App\Models\User::factory()->create(['role' => 'admin']));
+    }
+
     public function test_pelanggan_pages_render_via_partials(): void
     {
         $p = Pelanggan::create([
