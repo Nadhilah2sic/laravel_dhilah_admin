@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Admin;
 use App\Models\Booking;
 use App\Models\Doctor;
 use App\Models\User;
@@ -29,7 +30,7 @@ class BookingFlowTest extends TestCase
     public function test_pemilik_dapat_booking_sampai_selesai_dan_menilai(): void
     {
         $doctor = $this->makeDoctor();
-        $admin = User::factory()->create(['role' => 'admin']);
+        $admin = Admin::factory()->create();
         $owner = User::factory()->create(['role' => 'owner', 'phone' => '081234567890']);
         $date = now()->addDays(2)->toDateString();
 
@@ -51,7 +52,7 @@ class BookingFlowTest extends TestCase
         $this->assertNotContains('10:00', $doctor->availableSlots($date));
 
         // Admin menyetujui, lalu menyelesaikan.
-        $this->actingAs($admin)->post(route('admin.bookings.approve', $booking))->assertRedirect();
+        $this->actingAs($admin, 'admin')->post(route('admin.bookings.approve', $booking))->assertRedirect();
         $this->assertSame('approved', $booking->fresh()->status);
         $this->assertNotNull($booking->fresh()->queue_number);
 
@@ -82,6 +83,6 @@ class BookingFlowTest extends TestCase
     {
         $owner = User::factory()->create(['role' => 'owner']);
 
-        $this->actingAs($owner)->get(route('admin.dashboard'))->assertRedirect(route('dashboard'));
+        $this->actingAs($owner)->get(route('admin.dashboard'))->assertRedirect(route('admin.login'));
     }
 }

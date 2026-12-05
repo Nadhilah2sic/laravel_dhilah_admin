@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Admin;
 use App\Models\Booking;
 use App\Models\Doctor;
 use App\Models\Pet;
@@ -20,9 +21,9 @@ class AdminScheduleTest extends TestCase
         $this->withoutVite();
     }
 
-    private function admin(): User
+    private function admin(): Admin
     {
-        return User::factory()->create(['role' => 'admin']);
+        return Admin::factory()->create();
     }
 
     private function doctor(): Doctor
@@ -40,7 +41,7 @@ class AdminScheduleTest extends TestCase
         $doctor = $this->doctor();
         $doctor->schedules()->create(['day_of_week' => 1, 'start_time' => '08:00', 'end_time' => '12:00', 'slot_minutes' => 30]);
 
-        $this->actingAs($this->admin())
+        $this->actingAs($this->admin(), 'admin')
             ->get(route('admin.schedules.index'))
             ->assertOk()
             ->assertSee('Kelola Jadwal Dokter')
@@ -52,7 +53,7 @@ class AdminScheduleTest extends TestCase
     {
         $doctor = $this->doctor();
 
-        $this->actingAs($this->admin())->post(route('admin.schedules.store'), [
+        $this->actingAs($this->admin(), 'admin')->post(route('admin.schedules.store'), [
             'doctor_id' => $doctor->id,
             'day_of_week' => 2,
             'start_time' => '10:00',
@@ -60,7 +61,7 @@ class AdminScheduleTest extends TestCase
             'slot_minutes' => 30,
         ])->assertRedirect(route('admin.schedules.index'));
 
-        $this->assertDatabaseHas('doctor_schedules', ['doctor_id' => $doctor->id, 'day_of_week' => 2]);
+        $this->assertDatabaseHas('doctor_schedules', ['doctor_id' => $doctor->id, 'day_of_week' => 2], 'admin');
     }
 
     public function test_tambah_jadwal_ditolak_bila_hari_sudah_ada_atau_jam_salah(): void
@@ -69,17 +70,17 @@ class AdminScheduleTest extends TestCase
         $doctor->schedules()->create(['day_of_week' => 2, 'start_time' => '10:00', 'end_time' => '14:00', 'slot_minutes' => 30]);
         $admin = $this->admin();
 
-        $this->actingAs($admin)->post(route('admin.schedules.store'), [
+        $this->actingAs($admin, 'admin')->post(route('admin.schedules.store'), [
             'doctor_id' => $doctor->id, 'day_of_week' => 2,
             'start_time' => '09:00', 'end_time' => '11:00', 'slot_minutes' => 30,
         ])->assertSessionHasErrors('day_of_week');
 
-        $this->actingAs($admin)->post(route('admin.schedules.store'), [
+        $this->actingAs($admin, 'admin')->post(route('admin.schedules.store'), [
             'doctor_id' => $doctor->id, 'day_of_week' => 3,
             'start_time' => '12:00', 'end_time' => '09:00', 'slot_minutes' => 30,
         ])->assertSessionHasErrors('end_time');
 
-        $this->assertDatabaseCount('doctor_schedules', 1);
+        $this->assertDatabaseCount('doctor_schedules', 1, 'admin');
     }
 
     public function test_admin_menghapus_jadwal(): void
@@ -87,11 +88,11 @@ class AdminScheduleTest extends TestCase
         $doctor = $this->doctor();
         $schedule = $doctor->schedules()->create(['day_of_week' => 4, 'start_time' => '08:00', 'end_time' => '12:00', 'slot_minutes' => 30]);
 
-        $this->actingAs($this->admin())
+        $this->actingAs($this->admin(), 'admin')
             ->delete(route('admin.schedules.destroy', $schedule))
             ->assertSessionHas('success');
 
-        $this->assertDatabaseMissing('doctor_schedules', ['id' => $schedule->id]);
+        $this->assertDatabaseMissing('doctor_schedules', ['id' => $schedule->id], 'admin');
     }
 
     public function test_jadwal_tidak_bisa_dihapus_bila_masih_ada_booking_aktif(): void
@@ -110,10 +111,10 @@ class AdminScheduleTest extends TestCase
             'booking_time' => '09:00', 'complaint' => 'Batuk', 'status' => 'approved',
         ]);
 
-        $this->actingAs($this->admin())
+        $this->actingAs($this->admin(), 'admin')
             ->delete(route('admin.schedules.destroy', $schedule))
             ->assertSessionHas('error');
 
-        $this->assertDatabaseHas('doctor_schedules', ['id' => $schedule->id]);
+        $this->assertDatabaseHas('doctor_schedules', ['id' => $schedule->id], 'admin');
     }
 }

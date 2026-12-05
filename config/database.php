@@ -64,6 +64,26 @@ return [
             ]) : [],
         ],
 
+        // Database KHUSUS ADMIN (akun admin, dokter, jadwal praktik).
+        // Database pelanggan memakai koneksi default di atas (DB_DATABASE).
+        // Untuk test, DB_ADMIN_DRIVER=sqlite dan DB_ADMIN_DATABASE=:memory:.
+        'admin' => [
+            'driver' => env('DB_ADMIN_DRIVER', 'mysql'),
+            'host' => env('DB_ADMIN_HOST', env('DB_HOST', '127.0.0.1')),
+            'port' => env('DB_ADMIN_PORT', env('DB_PORT', '3306')),
+            'database' => env('DB_ADMIN_DATABASE', 'khp_vet_admin'),
+            'username' => env('DB_ADMIN_USERNAME', env('DB_USERNAME', 'root')),
+            'password' => env('DB_ADMIN_PASSWORD', env('DB_PASSWORD', '')),
+            'unix_socket' => env('DB_SOCKET', ''),
+            'charset' => env('DB_CHARSET', 'utf8mb4'),
+            'collation' => env('DB_COLLATION', 'utf8mb4_unicode_ci'),
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'strict' => true,
+            'engine' => null,
+            'foreign_key_constraints' => true,
+        ],
+
         'mariadb' => [
             'driver' => 'mariadb',
             'url' => env('DB_URL'),

@@ -7,6 +7,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class DoctorSchedule extends Model
 {
+    /** Disimpan di database ADMIN (khp_vet_admin), sama seperti dokter. */
+    protected $connection = 'admin';
+
     protected $fillable = ['doctor_id', 'day_of_week', 'start_time', 'end_time', 'slot_minutes'];
 
     public function doctor(): BelongsTo

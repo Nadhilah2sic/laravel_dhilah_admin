@@ -6,13 +6,16 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
+/**
+ * Login admin memakai guard "admin" (tabel admins di database admin),
+ * sehingga terpisah dari login pelanggan.
+ */
 class AdminAuthController extends Controller
 {
     public function showLogin()
     {
-        // Sudah login: arahkan ke halaman yang sesuai dengan perannya.
-        if (Auth::check()) {
-            return redirect()->route(Auth::user()->isAdmin() ? 'admin.dashboard' : 'dashboard');
+        if (Auth::guard('admin')->check()) {
+            return redirect()->route('admin.dashboard');
         }
 
         return view('admin.auth.login');
@@ -29,21 +32,9 @@ class AdminAuthController extends Controller
             'password.required' => 'Kata sandi wajib diisi.',
         ]);
 
-        if (! Auth::attempt($credentials, $request->boolean('remember'))) {
+        if (! Auth::guard('admin')->attempt($credentials, $request->boolean('remember'))) {
             return back()
                 ->withErrors(['email' => 'Email atau kata sandi salah.'])
-                ->onlyInput('email');
-        }
-
-        // Email & kata sandi benar, tetapi bukan akun admin (mis. pemilik hewan):
-        // keluarkan lagi supaya tidak bisa membuka panel admin.
-        if (! Auth::user()->isAdmin()) {
-            Auth::logout();
-            $request->session()->invalidate();
-            $request->session()->regenerateToken();
-
-            return redirect()->route('admin.login')
-                ->withErrors(['email' => 'Akun ini bukan akun admin klinik. Pemilik hewan silakan masuk lewat halaman Masuk biasa.'])
                 ->onlyInput('email');
         }
 
@@ -54,7 +45,7 @@ class AdminAuthController extends Controller
 
     public function logout(Request $request)
     {
-        Auth::logout();
+        Auth::guard('admin')->logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 

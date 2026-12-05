@@ -46,7 +46,7 @@ class ScheduleController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'doctor_id' => ['required', Rule::exists('doctors', 'id')],
+            'doctor_id' => ['required', Rule::exists(Doctor::class, 'id')],
             'day_of_week' => ['required', 'integer', Rule::in(array_keys(Doctor::DAYS))],
             'start_time' => ['required', 'date_format:H:i'],
             'end_time' => ['required', 'date_format:H:i', 'after:start_time'],

@@ -107,3 +107,25 @@ Jalankan tes: `php artisan test`
 - `app/Http/Middleware/EnsureRole.php` — pembatas akses `owner` / `admin`
 - `config/clinic.php` — nama, alamat, nomor WhatsApp klinik (ubah sesuai kebutuhan)
 - `resources/views` — Blade; `booking/` untuk wizard, `admin/` untuk panel admin
+
+## Dua database terpisah (admin & pelanggan)
+
+| Database | Isi | Koneksi |
+|---|---|---|
+| `khp_vet_admin` | `admins` (akun admin), `doctors`, `doctor_schedules` | `admin` (`DB_ADMIN_*`) |
+| `khp_vet_pelanggan` | `users` (pelanggan), `pets`, `bookings`, `ratings`, dst. | default (`DB_*`) |
+
+Login admin memakai guard `admin` (`/admin/masuk`), login pelanggan memakai guard `web` (`/masuk`).
+Tabel `bookings` dan `ratings` menyimpan `doctor_id` tanpa foreign key karena dokter berada di database lain.
+
+Cara menyiapkan (MySQL harus sudah menyala):
+
+```bash
+mysql -u root -e "CREATE DATABASE IF NOT EXISTS khp_vet_admin; CREATE DATABASE IF NOT EXISTS khp_vet_pelanggan;"
+
+php artisan migrate                                                            # database pelanggan
+php artisan migrate --database=admin --path=database/migrations/admin          # database admin
+php artisan db:seed                                                            # akun admin, dokter, contoh data
+```
+
+Akun admin awal: `admin@khpvet.test` / `password` (segera ganti).

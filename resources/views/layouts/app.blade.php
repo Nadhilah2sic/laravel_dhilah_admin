@@ -9,7 +9,7 @@
 </head>
 <body class="min-h-screen bg-[#f7f9fc] text-slate-800 antialiased">
     {{-- Cangkang admin hanya untuk admin; tamu & pemilik hewan memakai navbar biasa. --}}
-    @if (auth()->check() && auth()->user()->isAdmin())
+    @if (auth('admin')->check())
         <div class="min-h-screen lg:flex">
             <aside class="admin-sidebar">
                 <div class="brand-wrap">
@@ -46,7 +46,7 @@
                 </nav>
 
                 <div class="sidebar-bottom">
-                    <form method="POST" action="{{ route('logout') }}">
+                    <form method="POST" action="{{ route('admin.logout') }}">
                         @csrf
                         <button class="sidebar-link w-full text-left" type="submit"><span class="nav-icon">↪</span><span>Keluar</span></button>
                     </form>
@@ -64,9 +64,9 @@
                         <div class="search-fake">⌕ <span>Cari booking, pemilik...</span></div>
                         <span class="notif">♧</span>
                         <div class="admin-profile">
-                            <div class="avatar">{{ auth()->user()->initials }}</div>
+                            <div class="avatar">{{ auth('admin')->user()->initials }}</div>
                             <div class="hidden sm:block">
-                                <div class="profile-name">{{ auth()->user()->name }}</div>
+                                <div class="profile-name">{{ auth('admin')->user()->name }}</div>
                                 <div class="profile-role">Admin Klinik</div>
                             </div>
                         </div>

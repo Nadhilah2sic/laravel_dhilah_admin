@@ -74,7 +74,7 @@ class BookingController extends Controller
             return redirect()->route('booking.create');
         }
 
-        $doctors = Doctor::active()->with('schedules')->withAvg('ratings', 'stars')->get();
+        $doctors = Doctor::withRatingStats(Doctor::active()->with('schedules')->get());
 
         return view('booking.step2', compact('draft', 'doctors'));
     }
@@ -86,7 +86,7 @@ class BookingController extends Controller
         }
 
         $data = $request->validate([
-            'doctor_id' => ['required', Rule::exists('doctors', 'id')->where('is_active', true)],
+            'doctor_id' => ['required', Rule::exists(Doctor::class, 'id')->where('is_active', true)],
             'booking_date' => ['required', 'date', 'after_or_equal:today', 'before_or_equal:'.now()->addDays(60)->toDateString()],
             'booking_time' => ['required', 'date_format:H:i'],
         ], [
@@ -261,7 +261,7 @@ class BookingController extends Controller
                 ->with('error', 'Booking hanya dapat diubah selama masih menunggu konfirmasi.');
         }
 
-        $doctors = Doctor::active()->with('schedules')->withAvg('ratings', 'stars')->get();
+        $doctors = Doctor::withRatingStats(Doctor::active()->with('schedules')->get());
 
         return view('booking.edit', compact('booking', 'doctors'));
     }
@@ -276,7 +276,7 @@ class BookingController extends Controller
         }
 
         $data = $request->validate([
-            'doctor_id' => ['required', Rule::exists('doctors', 'id')->where('is_active', true)],
+            'doctor_id' => ['required', Rule::exists(Doctor::class, 'id')->where('is_active', true)],
             'booking_date' => ['required', 'date', 'after_or_equal:today', 'before_or_equal:'.now()->addDays(60)->toDateString()],
             'booking_time' => ['required', 'date_format:H:i'],
             'complaint' => ['required', 'string', 'max:1000'],

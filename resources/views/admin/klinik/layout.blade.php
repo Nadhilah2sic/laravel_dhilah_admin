@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="{{ asset('assets/css/dashboard-admin.css') }}">
 </head>
 @php
-    $authUser = auth()->user();
+    $authUser = auth('admin')->user();
     $initials = collect(preg_split('/\s+/', trim($authUser->name)))
         ->filter()->take(2)
         ->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))

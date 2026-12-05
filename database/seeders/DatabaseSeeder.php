@@ -13,13 +13,8 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Akun admin klinik
-        User::firstOrCreate(['email' => 'admin@khpvet.test'], [
-            'name' => 'Admin KHP Vet',
-            'phone' => '081200000000',
-            'role' => 'admin',
-            'password' => 'password',
-        ]);
+        // Akun admin klinik (database admin)
+        $this->call(AdminSeeder::class);
 
         // Dokter + jadwal praktik
         $this->call(DoctorSeeder::class);

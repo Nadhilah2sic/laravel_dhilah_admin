@@ -8,7 +8,7 @@ class HomeController extends Controller
 {
     public function schedule()
     {
-        $doctors = Doctor::active()->with('schedules')->withAvg('ratings', 'stars')->withCount('ratings')->get();
+        $doctors = Doctor::withRatingStats(Doctor::active()->with('schedules')->get());
 
         return view('schedule', compact('doctors'));
     }
