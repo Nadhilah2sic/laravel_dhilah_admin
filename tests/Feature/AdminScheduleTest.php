@@ -33,7 +33,7 @@ class AdminScheduleTest extends TestCase
 
     public function test_tamu_tidak_bisa_membuka_halaman_jadwal(): void
     {
-        $this->get(route('admin.schedules.index'))->assertRedirect(route('admin.login'));
+        $this->get(route('admin.schedules.index'))->assertRedirect(route('login'));
     }
 
     public function test_admin_melihat_daftar_jadwal(): void
