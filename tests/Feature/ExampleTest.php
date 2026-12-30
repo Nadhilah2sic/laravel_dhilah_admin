@@ -9,8 +9,8 @@ class ExampleTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_alamat_root_diarahkan_ke_halaman_login(): void
+    public function test_tamu_melihat_halaman_beranda(): void
     {
-        $this->get('/')->assertRedirect(route('login'));
+        $this->withoutVite()->get('/')->assertOk()->assertSee('Sahabat sehat');
     }
 }

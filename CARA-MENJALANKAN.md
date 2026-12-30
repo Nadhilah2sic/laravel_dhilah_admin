@@ -1,7 +1,7 @@
 # KHP Vet — Aplikasi ADMIN · port 8001
 
 Panel admin klinik: dashboard, jadwal & data dokter, verifikasi/CRUD booking, antrean, rating, laporan.
-`/` otomatis menuju halaman login (`/masuk`). Situs pelanggan ada di project `laravel-nadhilah` (port 8000).
+`/` menampilkan halaman guest; login di `/masuk`. Situs pelanggan ada di project `laravel-nadhilah` (port 8000).
 
 ## Syarat
 PHP 8.4.1+ (dibutuhkan Symfony 8 di folder vendor), MySQL, Node.js.
