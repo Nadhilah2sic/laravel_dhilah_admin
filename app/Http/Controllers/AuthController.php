@@ -53,15 +53,40 @@ class AuthController extends Controller
             'password' => ['required'],
         ]);
 
-        if (! Auth::attempt($credentials, $request->boolean('remember'))) {
-            return back()
-                ->withErrors(['email' => 'Email atau kata sandi salah.'])
-                ->onlyInput('email');
+        $remember = $request->boolean('remember');
+
+        // Cek akun admin dulu (tabel admins), lalu akun pelanggan (tabel users).
+        if (Auth::guard('admin')->attempt($credentials, $remember)) {
+            $request->session()->regenerate();
+
+            return $this->redirectAfterLogin($request, route('admin.dashboard'), true);
         }
 
-        $request->session()->regenerate();
+        if (Auth::guard('web')->attempt($credentials, $remember)) {
+            $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard'));
+            // Akun lama di tabel users yang ber-role admin tidak punya dashboard pemilik.
+            $home = Auth::guard('web')->user()->isAdmin() ? route('user.index') : route('dashboard');
+
+            return $this->redirectAfterLogin($request, $home, false);
+        }
+
+        return back()
+            ->withErrors(['email' => 'Email atau kata sandi salah.'])
+            ->onlyInput('email');
+    }
+
+    /**
+     * Kembali ke halaman yang tadi dituju hanya bila sesuai dengan jenis akunnya,
+     * supaya pelanggan tidak dilempar ke /admin, dan sebaliknya.
+     */
+    private function redirectAfterLogin(Request $request, string $home, bool $isAdmin)
+    {
+        $intended = $request->session()->pull('url.intended');
+        $path = trim((string) parse_url((string) $intended, PHP_URL_PATH), '/');
+        $isAdminPath = $path === 'admin' || str_starts_with($path, 'admin/');
+
+        return redirect()->to($intended && $isAdminPath === $isAdmin ? $intended : $home);
     }
 
     public function logout(Request $request)
