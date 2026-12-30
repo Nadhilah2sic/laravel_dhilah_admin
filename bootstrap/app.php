@@ -18,15 +18,15 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => EnsureRole::class,
         ]);
 
-        // Tamu yang membuka halaman admin diarahkan ke login admin, selain itu ke login pemilik.
-        $middleware->redirectGuestsTo(fn (Request $request) => $request->is('admin', 'admin/*')
-            ? route('admin.login')
-            : route('login'));
+        // Semua tamu diarahkan ke satu halaman login.
+        $middleware->redirectGuestsTo(fn (Request $request) => route('login'));
 
         // Pengguna yang sudah login tidak perlu membuka halaman login/daftar lagi.
-        $middleware->redirectUsersTo(fn () => auth('admin')->check()
-            ? route('admin.dashboard')
-            : route('dashboard'));
+        $middleware->redirectUsersTo(fn () => match (true) {
+            auth('admin')->check() => route('admin.dashboard'),
+            (bool) auth('web')->user()?->isAdmin() => route('user.index'),
+            default => route('dashboard'),
+        });
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
