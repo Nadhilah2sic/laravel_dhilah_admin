@@ -158,7 +158,7 @@ class BookingCrudTest extends TestCase
         $owner = User::factory()->create(['role' => 'owner']);
         $b = $this->makeBooking($owner, $doctor);
 
-        $this->actingAs($owner)->delete(route('admin.bookings.destroy', $b))->assertRedirect(route('admin.login'));
+        $this->actingAs($owner)->delete(route('admin.bookings.destroy', $b))->assertRedirect(route('login'));
         $this->assertDatabaseHas('bookings', ['id' => $b->id]);
     }
 
