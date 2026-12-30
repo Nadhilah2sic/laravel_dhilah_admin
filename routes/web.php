@@ -21,17 +21,17 @@ use Illuminate\Support\Facades\Route;
 | beranda menampilkan 3 dokter aktif, "Jadwal Dokter" menampilkan semuanya.
 */
 // Halaman beranda publik "Sahabat sehat untuk setiap anabul" sudah dihapus
-// karena bukan bagian dari tampilan admin. Alamat "/" langsung ke login admin.
-Route::redirect('/', '/admin/masuk')->name('home');
+// karena bukan bagian dari tampilan admin. Alamat "/" langsung ke halaman login.
+Route::redirect('/', '/masuk')->name('home');
 Route::get('/jadwal-dokter', [HomeController::class, 'schedule'])->name('schedule');
 Route::get('/home', fn () => redirect()->route('home'));
 
 /*
 |--------------------------------------------------------------------------
-| Daftar & login pemilik hewan
+| Daftar pemilik hewan & login (satu halaman untuk pelanggan dan admin)
 |--------------------------------------------------------------------------
 */
-Route::middleware('guest')->group(function () {
+Route::middleware('guest:web,admin')->group(function () {
     Route::get('/daftar', [AuthController::class, 'showRegister'])->name('register');
     Route::post('/daftar', [AuthController::class, 'register'])->name('register.store');
     Route::get('/masuk', [AuthController::class, 'showLogin'])->name('login');
@@ -83,12 +83,11 @@ Route::middleware(['auth', 'role:owner'])->group(function () {
 |--------------------------------------------------------------------------
 | ADMIN KLINIK - /admin
 |--------------------------------------------------------------------------
-| Halaman login admin (/admin/masuk) terbuka untuk umum; semua halaman lain
+| Login admin lewat /masuk (alamat lama /admin/masuk dialihkan); semua halaman
 | wajib login sebagai admin (middleware auth:admin, tabel admins di database admin).
 */
 Route::prefix('admin')->name('admin.')->group(function () {
-    Route::get('masuk', [Admin\AdminAuthController::class, 'showLogin'])->name('login');
-    Route::post('masuk', [Admin\AdminAuthController::class, 'login'])->name('login.store');
+    Route::redirect('masuk', '/masuk')->name('login');
     Route::post('keluar', [Admin\AdminAuthController::class, 'logout'])->name('logout');
 
     Route::middleware('auth:admin')->group(function () {
