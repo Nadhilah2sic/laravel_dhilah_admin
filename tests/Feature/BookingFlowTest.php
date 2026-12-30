@@ -83,6 +83,6 @@ class BookingFlowTest extends TestCase
     {
         $owner = User::factory()->create(['role' => 'owner']);
 
-        $this->actingAs($owner)->get(route('admin.dashboard'))->assertRedirect(route('admin.login'));
+        $this->actingAs($owner)->get(route('admin.dashboard'))->assertRedirect(route('login'));
     }
 }
