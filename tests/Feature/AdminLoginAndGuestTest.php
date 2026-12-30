@@ -20,7 +20,7 @@ class AdminLoginAndGuestTest extends TestCase
         $this->withoutVite();
     }
 
-    private function makeAdmin(): User
+    private function makeAdmin(): Admin
     {
         // Kata sandi bawaan UserFactory adalah "password".
         return Admin::factory()->create(['email' => 'admin@khpvet.test']);
@@ -28,14 +28,15 @@ class AdminLoginAndGuestTest extends TestCase
 
     public function test_halaman_login_admin_dapat_dibuka(): void
     {
-        $this->get(route('admin.login'))->assertOk();
+        $this->get(route('admin.login'))->assertRedirect('/masuk');
+        $this->get(route('login'))->assertOk();
     }
 
     public function test_admin_dapat_login_dan_membuka_dashboard(): void
     {
         $admin = $this->makeAdmin();
 
-        $this->post(route('admin.login.store'), [
+        $this->post(route('login.store'), [
             'email' => 'admin@khpvet.test',
             'password' => 'password',
         ])->assertRedirect(route('admin.dashboard'));
@@ -48,7 +49,7 @@ class AdminLoginAndGuestTest extends TestCase
     {
         $this->makeAdmin();
 
-        $this->post(route('admin.login.store'), [
+        $this->post(route('login.store'), [
             'email' => 'admin@khpvet.test',
             'password' => 'salah-total',
         ])->assertSessionHasErrors('email');
@@ -56,24 +57,56 @@ class AdminLoginAndGuestTest extends TestCase
         $this->assertGuest('admin');
     }
 
-    public function test_pemilik_hewan_tidak_bisa_masuk_lewat_form_admin(): void
+    public function test_pemilik_hewan_masuk_ke_dashboard_pelanggan(): void
     {
         User::factory()->create(['role' => 'owner', 'email' => 'pemilik@khpvet.test']);
 
-        $this->post(route('admin.login.store'), [
+        $this->post(route('login.store'), [
             'email' => 'pemilik@khpvet.test',
             'password' => 'password',
-        ])->assertSessionHasErrors('email');
+        ])->assertRedirect(route('dashboard'));
 
-        // Akun pelanggan ada di database lain, jadi tidak dikenali oleh login admin.
+        // Akun pelanggan hanya masuk sebagai pelanggan, tidak pernah sebagai admin.
         $this->assertGuest('admin');
-        $this->assertGuest('web');
+        $this->assertAuthenticated('web');
+        $this->get(route('dashboard'))->assertOk();
+    }
+
+    public function test_pelanggan_tidak_dilempar_ke_halaman_admin_yang_tadi_dibuka(): void
+    {
+        User::factory()->create(['role' => 'owner', 'email' => 'pemilik@khpvet.test']);
+
+        $this->get(route('admin.dashboard'));
+
+        $this->post(route('login.store'), [
+            'email' => 'pemilik@khpvet.test',
+            'password' => 'password',
+        ])->assertRedirect(route('dashboard'));
+    }
+
+    public function test_admin_yang_sudah_login_tidak_melihat_form_login_lagi(): void
+    {
+        $this->actingAs($this->makeAdmin(), 'admin')
+            ->get(route('login'))->assertRedirect(route('admin.dashboard'));
+    }
+
+    public function test_akun_users_ber_role_admin_tidak_terjebak_redirect_berulang(): void
+    {
+        User::factory()->create(['role' => 'admin', 'email' => 'lama@khpvet.test']);
+
+        $this->post(route('login.store'), [
+            'email' => 'lama@khpvet.test',
+            'password' => 'password',
+        ])->assertRedirect(route('user.index'));
+
+        $this->get(route('user.index'))->assertOk();
+        $this->get(route('login'))->assertRedirect(route('user.index'));
     }
 
     public function test_tamu_yang_membuka_halaman_admin_diarahkan_ke_login_admin(): void
     {
-        $this->get(route('admin.dashboard'))->assertRedirect(route('admin.login'));
-        $this->get(route('admin.doctors.index'))->assertRedirect(route('admin.login'));
+        $this->get(route('admin.dashboard'))->assertRedirect(route('login'));
+        $this->get(route('admin.doctors.index'))->assertRedirect(route('login'));
     }
 
     public function test_tambah_ubah_hapus_dokter_di_admin_tampil_di_halaman_guest(): void
