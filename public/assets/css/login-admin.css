@@ -116,6 +116,8 @@ button.input-icon:hover { color: var(--khp-teal); }
 .btn-login:active { transform: translateY(0); }
 .btn-login:focus-visible { outline: 3px solid rgba(59,130,246,.25); outline-offset: 3px; }
 .btn-login svg { width: 17px; height: 17px; }
+.btn-google { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 12px; min-height: 47px; border: 1px solid #dbe2ea; border-radius: 12px; color: #334155; background: #fff; font-size: 13px; font-weight: 700; text-decoration: none; }
+.btn-google:hover { background: #f8fafc; }
 .info { display: flex; align-items: flex-start; gap: 12px; margin-top: 25px; padding: 14px 15px; border: 1px solid #dbeafe; border-radius: 13px; background: #eff6ff; }
 .info svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--khp-teal); }
 .info strong { display: block; color: #0f3057; font-size: 11px; font-weight: 800; }

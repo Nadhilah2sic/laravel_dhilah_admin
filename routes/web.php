@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\OwnerDashboardController;
 use App\Http\Controllers\PasswordResetController;
@@ -36,6 +37,10 @@ Route::middleware('guest:web,admin')->group(function () {
     Route::post('/daftar', [AuthController::class, 'register'])->name('register.store');
     Route::get('/masuk', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/masuk', [AuthController::class, 'login'])->name('login.store');
+
+    // Masuk dengan Google (akun pelanggan)
+    Route::get('/auth/google', [GoogleAuthController::class, 'redirect'])->name('google.redirect');
+    Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('google.callback');
 
     // Lupa kata sandi (akun pelanggan)
     Route::get('/lupa-sandi', [PasswordResetController::class, 'request'])->name('password.request');
