@@ -49,7 +49,7 @@
 
             @foreach (['status', 'success', 'error'] as $key)
                 @if (session($key))
-                    <div class="alert">{{ session($key) }}</div>
+                    <div class="alert {{ $key !== 'error' ? 'alert-success' : '' }}">{{ session($key) }}</div>
                 @endif
             @endforeach
 
@@ -76,7 +76,7 @@
                     @error('password')<p class="error-text">{{ $message }}</p>@enderror
                 </div>
 
-                <div class="forgot"><a href="#">Lupa kata sandi?</a></div>
+                <div class="forgot"><a href="{{ route('password.request') }}">Lupa kata sandi?</a></div>
 
                 <button type="submit" class="btn-login">
                     Masuk

@@ -6,6 +6,7 @@ use App\Http\Controllers\BookingController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\OwnerDashboardController;
+use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\PetController;
 use App\Http\Controllers\QuestionController;
@@ -35,6 +36,12 @@ Route::middleware('guest:web,admin')->group(function () {
     Route::post('/daftar', [AuthController::class, 'register'])->name('register.store');
     Route::get('/masuk', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/masuk', [AuthController::class, 'login'])->name('login.store');
+
+    // Lupa kata sandi (akun pelanggan)
+    Route::get('/lupa-sandi', [PasswordResetController::class, 'request'])->name('password.request');
+    Route::post('/lupa-sandi', [PasswordResetController::class, 'email'])->middleware('throttle:5,1')->name('password.email');
+    Route::get('/atur-sandi/{token}', [PasswordResetController::class, 'reset'])->name('password.reset');
+    Route::post('/atur-sandi', [PasswordResetController::class, 'update'])->name('password.update');
 });
 
 Route::post('/keluar', [AuthController::class, 'logout'])->middleware('auth')->name('logout');

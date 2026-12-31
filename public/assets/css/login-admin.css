@@ -93,6 +93,7 @@ svg { display: block; }
 .card h2 { margin: 0; color: var(--khp-ink); font-size: 25px; font-weight: 800; letter-spacing: -.04em; }
 .card .lead { margin: 8px 0 30px; color: #64748b; font-size: 13px; line-height: 1.6; }
 .alert { margin-bottom: 18px; padding: 12px 14px; border: 1px solid #f8c9c9; border-radius: 12px; color: #a52f36; background: #fff4f3; font-size: 12px; line-height: 1.5; }
+.alert-success { border-color: #bbe5c8; color: #1d6b3a; background: #f0fbf3; }
 .field { margin-bottom: 21px; }
 .field label { display: block; margin-bottom: 9px; color: #0f3057; font-size: 12px; font-weight: 700; }
 .input-wrap { position: relative; }
