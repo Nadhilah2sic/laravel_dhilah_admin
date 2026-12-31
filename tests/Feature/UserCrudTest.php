@@ -15,7 +15,7 @@ class UserCrudTest extends TestCase
     {
         parent::setUp();
 
-        $this->actingAs(\App\Models\User::factory()->create(['role' => 'admin']));
+        $this->actingAs(User::factory()->create(['role' => 'admin']));
     }
 
     public function test_index_and_create_pages_render_with_sidebar_menu(): void
@@ -35,7 +35,7 @@ class UserCrudTest extends TestCase
             'name' => 'Dodi', 'email' => 'dodi@example.com',
             'password' => 'rahasia123', 'password_confirmation' => 'rahasia123',
         ])->assertRedirect(route('user.index'))
-          ->assertSessionHas('success');
+            ->assertSessionHas('success');
 
         $user = User::where('email', 'dodi@example.com')->firstOrFail();
         $this->assertNotSame('rahasia123', $user->password);
@@ -51,15 +51,15 @@ class UserCrudTest extends TestCase
             'name' => 'Dodi', 'email' => 'ada@example.com',
             'password' => 'pendek', 'password_confirmation' => 'beda',
         ])->assertRedirect(route('user.create'))
-          ->assertSessionHasErrors(['email', 'password']);
+            ->assertSessionHasErrors(['email', 'password']);
 
         $this->followingRedirects()->from(route('user.create'))->post(route('user.store'), [
             'name' => 'Dodi', 'email' => 'ada@example.com',
             'password' => 'pendek', 'password_confirmation' => 'beda',
         ])->assertSee('value="Dodi"', false)
-          ->assertSee('value="ada@example.com"', false)
-          ->assertSee('Email sudah digunakan.')
-          ->assertDontSee('value="pendek"', false);
+            ->assertSee('value="ada@example.com"', false)
+            ->assertSee('Email sudah digunakan.')
+            ->assertDontSee('value="pendek"', false);
 
         $this->assertDatabaseCount('users', 2); // admin yang login + 'ada@example.com'
     }

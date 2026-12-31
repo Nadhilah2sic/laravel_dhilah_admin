@@ -11,7 +11,7 @@ class QuestionController extends Controller
      */
     public function index()
     {
-        return view ('home-question-respon');
+        return view('home-question-respon');
     }
 
     /**
@@ -32,7 +32,7 @@ class QuestionController extends Controller
             'nama' => 'required|max:10',
             'email' => ['required', 'email'],
             'pertanyaan' => 'required|max:300|min:8',
-        ],[
+        ], [
             'nama.required' => 'Nama wajib diisi.',
             'nama.max' => 'Nama maksimal 10 karakter.',
             'email.required' => 'Email wajib diisi.',
@@ -45,10 +45,11 @@ class QuestionController extends Controller
         $data['email'] = $request->input('email');
         $data['pertanyaan'] = $request->input('pertanyaan');
 
-       // return view('home-question-respon', $data);
-       return redirect()->route('question.index')->with('info', 'data berhasil terkirim');
+        // return view('home-question-respon', $data);
+        return redirect()->route('question.index')->with('info', 'data berhasil terkirim');
 
     }
+
     /**
      * Display the specified resource.
      */

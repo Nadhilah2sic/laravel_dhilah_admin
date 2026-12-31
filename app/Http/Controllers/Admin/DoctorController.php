@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Doctor;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class DoctorController extends Controller
 {
@@ -79,7 +80,7 @@ class DoctorController extends Controller
                 continue;
             }
             if (empty($row['start']) || empty($row['end']) || $row['start'] >= $row['end']) {
-                throw \Illuminate\Validation\ValidationException::withMessages([
+                throw ValidationException::withMessages([
                     'schedule' => 'Jam praktik harus diisi dan jam selesai harus setelah jam mulai.',
                 ]);
             }

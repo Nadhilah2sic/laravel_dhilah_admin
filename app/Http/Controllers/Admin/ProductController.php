@@ -12,12 +12,14 @@ class ProductController extends Controller
     public function index()
     {
         $data['dataProduct'] = Product::with('category')->get();
+
         return view('admin.product.index', $data);
     }
 
     public function create()
     {
         $data['dataCategory'] = Category::orderBy('name')->get();
+
         return view('admin.product.create', $data);
     }
 
@@ -25,9 +27,9 @@ class ProductController extends Controller
     {
         $request->validate([
             'category_id' => 'required|exists:categories,category_id',
-            'name'        => 'required|string|max:150',
-            'price'       => 'required|numeric|min:0',
-            'stock'       => 'required|integer|min:0',
+            'name' => 'required|string|max:150',
+            'price' => 'required|numeric|min:0',
+            'stock' => 'required|integer|min:0',
         ]);
 
         $data['category_id'] = $request->category_id;
@@ -44,6 +46,7 @@ class ProductController extends Controller
     {
         $data['dataProduct'] = Product::findOrFail($id);
         $data['dataCategory'] = Category::orderBy('name')->get();
+
         return view('admin.product.edit', $data);
     }
 
@@ -53,9 +56,9 @@ class ProductController extends Controller
 
         $request->validate([
             'category_id' => 'required|exists:categories,category_id',
-            'name'        => 'required|string|max:150',
-            'price'       => 'required|numeric|min:0',
-            'stock'       => 'required|integer|min:0',
+            'name' => 'required|string|max:150',
+            'price' => 'required|numeric|min:0',
+            'stock' => 'required|integer|min:0',
         ]);
 
         $product->category_id = $request->category_id;

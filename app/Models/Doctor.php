@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -78,7 +79,7 @@ class Doctor extends Model
      */
     public function availableSlots(string $date, ?int $ignoreBookingId = null): array
     {
-        $carbon = \Carbon\Carbon::parse($date);
+        $carbon = Carbon::parse($date);
         $schedule = $this->schedules()->where('day_of_week', $carbon->dayOfWeek)->first();
 
         if (! $schedule) {
@@ -94,8 +95,8 @@ class Doctor extends Model
             ->all();
 
         $slots = [];
-        $cursor = \Carbon\Carbon::parse($carbon->toDateString().' '.$schedule->start_time);
-        $end = \Carbon\Carbon::parse($carbon->toDateString().' '.$schedule->end_time);
+        $cursor = Carbon::parse($carbon->toDateString().' '.$schedule->start_time);
+        $end = Carbon::parse($carbon->toDateString().' '.$schedule->end_time);
 
         while ($cursor->copy()->addMinutes($schedule->slot_minutes)->lte($end)) {
             $label = $cursor->format('H:i');

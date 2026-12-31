@@ -35,9 +35,9 @@ class MahasiswaController extends Controller
      */
     public function show(string $param1)
     {
-        if($param1 == 'detaiil'){
+        if ($param1 == 'detaiil') {
             return view('halaman-mahasiswa-detail');
-        }else if($param1 == 'profil'){
+        } elseif ($param1 == 'profil') {
             return view('halaman-mahasiswa-profil');
         }
     }

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Booking;
 use App\Models\Doctor;
 use App\Models\Pet;
+use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -139,7 +140,7 @@ class BookingController extends Controller
         }
 
         $doctor = Doctor::findOrFail($draft['doctor_id']);
-        $date = \Carbon\Carbon::parse($draft['booking_date'])->locale('id')->translatedFormat('l, j F Y');
+        $date = Carbon::parse($draft['booking_date'])->locale('id')->translatedFormat('l, j F Y');
 
         return view('booking.step3', compact('draft', 'doctor', 'date'));
     }

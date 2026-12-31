@@ -17,13 +17,13 @@ class UserController extends Controller
     private function messages(): array
     {
         return [
-            'name.required'      => 'Nama wajib diisi.',
-            'name.max'           => 'Nama maksimal 100 karakter.',
-            'email.required'     => 'Email wajib diisi.',
-            'email.email'        => 'Format email tidak valid.',
-            'email.unique'       => 'Email sudah digunakan oleh user lain.',
-            'password.required'  => 'Password wajib diisi.',
-            'password.min'       => 'Password minimal 8 karakter.',
+            'name.required' => 'Nama wajib diisi.',
+            'name.max' => 'Nama maksimal 100 karakter.',
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'email.unique' => 'Email sudah digunakan oleh user lain.',
+            'password.required' => 'Password wajib diisi.',
+            'password.min' => 'Password minimal 8 karakter.',
             'password.confirmed' => 'Konfirmasi password tidak sama dengan password.',
         ];
     }
@@ -31,6 +31,7 @@ class UserController extends Controller
     public function index()
     {
         $data['dataUser'] = User::all();
+
         return view('admin.user.index', $data);
     }
 
@@ -42,8 +43,8 @@ class UserController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name'     => 'required|string|max:100',
-            'email'    => 'required|email|max:255|unique:users,email',
+            'name' => 'required|string|max:100',
+            'email' => 'required|email|max:255|unique:users,email',
             'password' => 'required|min:8|confirmed',
         ], $this->messages());
 
@@ -65,6 +66,7 @@ class UserController extends Controller
     public function edit(string $id)
     {
         $data['dataUser'] = User::findOrFail($id);
+
         return view('admin.user.edit', $data);
     }
 
@@ -73,8 +75,8 @@ class UserController extends Controller
         $user = User::findOrFail($id);
 
         $request->validate([
-            'name'     => 'required|string|max:100',
-            'email'    => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
+            'name' => 'required|string|max:100',
+            'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
             // Saat edit, password boleh dikosongkan (berarti password lama dipertahankan)
             'password' => 'nullable|min:8|confirmed',
         ], $this->messages());

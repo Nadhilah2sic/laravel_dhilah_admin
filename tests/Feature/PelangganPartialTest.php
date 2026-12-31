@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Pelanggan;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -14,7 +15,7 @@ class PelangganPartialTest extends TestCase
     {
         parent::setUp();
 
-        $this->actingAs(\App\Models\User::factory()->create(['role' => 'admin']));
+        $this->actingAs(User::factory()->create(['role' => 'admin']));
     }
 
     public function test_pelanggan_pages_render_via_partials(): void

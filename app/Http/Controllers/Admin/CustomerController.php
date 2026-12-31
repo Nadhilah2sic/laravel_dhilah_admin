@@ -11,6 +11,7 @@ class CustomerController extends Controller
     public function index()
     {
         $data['dataCustomer'] = Customer::all();
+
         return view('admin.customer.index', $data);
     }
 
@@ -23,11 +24,11 @@ class CustomerController extends Controller
     {
         $request->validate([
             'first_name' => 'required|string|max:100',
-            'last_name'  => 'required|string|max:100',
-            'birthday'   => 'required|date',
-            'gender'     => 'required|in:Male,Female',
-            'email'      => 'required|email|max:255|unique:customers,email',
-            'phone'      => 'required|numeric|digits_between:8,20',
+            'last_name' => 'required|string|max:100',
+            'birthday' => 'required|date',
+            'gender' => 'required|in:Male,Female',
+            'email' => 'required|email|max:255|unique:customers,email',
+            'phone' => 'required|numeric|digits_between:8,20',
         ]);
 
         $data['first_name'] = $request->first_name;
@@ -45,6 +46,7 @@ class CustomerController extends Controller
     public function edit(string $id)
     {
         $data['dataCustomer'] = Customer::findOrFail($id);
+
         return view('admin.customer.edit', $data);
     }
 
@@ -54,11 +56,11 @@ class CustomerController extends Controller
 
         $request->validate([
             'first_name' => 'required|string|max:100',
-            'last_name'  => 'required|string|max:100',
-            'birthday'   => 'required|date',
-            'gender'     => 'required|in:Male,Female',
-            'email'      => 'required|email|max:255|unique:customers,email,' . $customer->customer_id . ',customer_id',
-            'phone'      => 'required|numeric|digits_between:8,20',
+            'last_name' => 'required|string|max:100',
+            'birthday' => 'required|date',
+            'gender' => 'required|in:Male,Female',
+            'email' => 'required|email|max:255|unique:customers,email,'.$customer->customer_id.',customer_id',
+            'phone' => 'required|numeric|digits_between:8,20',
         ]);
 
         $customer->first_name = $request->first_name;

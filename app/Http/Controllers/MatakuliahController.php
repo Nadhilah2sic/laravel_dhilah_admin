@@ -35,11 +35,11 @@ class MatakuliahController extends Controller
      */
     public function show(string $id)
     {
-        if($param1 == 'detail'){
-    return view('halaman-mahasiswa-detail');
-} else if($param1 == 'profil'){
-    return view('halaman-mahasiswa-profil');
-}
+        if ($param1 == 'detail') {
+            return view('halaman-mahasiswa-detail');
+        } elseif ($param1 == 'profil') {
+            return view('halaman-mahasiswa-profil');
+        }
     }
 
     /**

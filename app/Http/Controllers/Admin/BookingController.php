@@ -126,7 +126,7 @@ class BookingController extends Controller
             $data['pet_id'] = $this->resolvePet($data);
             $data['code'] = Booking::generateCode();
 
-            return Booking::create($this->payload($data, new Booking()));
+            return Booking::create($this->payload($data, new Booking));
         });
 
         return redirect()->route('admin.bookings.show', $booking)

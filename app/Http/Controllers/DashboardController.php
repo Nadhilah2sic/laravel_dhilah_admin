@@ -14,8 +14,8 @@ class DashboardController extends Controller
             return redirect()->route('admin.login');
         }
 
-        $now   = Carbon::now()->locale('id');
-        $user  = Auth::guard('admin')->user();
+        $now = Carbon::now()->locale('id');
+        $user = Auth::guard('admin')->user();
 
         // Inisial nama untuk avatar (maks. 2 huruf)
         $initials = collect(preg_split('/\s+/', trim($user->name)))
@@ -33,10 +33,10 @@ class DashboardController extends Controller
 
         // ---- Grafik tren booking 7 hari terakhir ----
         $values = [3, 15, 7, 28, 18, 33, 40];
-        $days   = collect(range(7, 1))->map(fn ($i) => $now->copy()->subDays($i));
-        $chart  = $this->buildChart($values, 40);
+        $days = collect(range(7, 1))->map(fn ($i) => $now->copy()->subDays($i));
+        $chart = $this->buildChart($values, 40);
         $chart['labels'] = $days->map(fn ($d) => $d->translatedFormat('j M'))->all();
-        $chart['range']  = $days->first()->translatedFormat('j F') . ' – ' . $days->last()->translatedFormat('j F Y');
+        $chart['range'] = $days->first()->translatedFormat('j F').' – '.$days->last()->translatedFormat('j F Y');
 
         $bookings = [
             ['kode' => 'BK-2026-0031', 'hewan' => 'Milo · Nadia Putri',  'dokter' => 'drh. Rina Maharani', 'tanggal' => '2 Nov 2026',  'jam' => '09.00 – 09.30', 'status' => 'Disetujui', 'tone' => 'blue'],
@@ -44,13 +44,13 @@ class DashboardController extends Controller
         ];
 
         return view('admin.klinik.dashboard', [
-            'user'       => $user,
-            'initials'   => $initials,
-            'today'      => $now->translatedFormat('l, j F Y'),
-            'stats'      => $stats,
-            'chart'      => $chart,
-            'pending'    => 8,
-            'bookings'   => $bookings,
+            'user' => $user,
+            'initials' => $initials,
+            'today' => $now->translatedFormat('l, j F Y'),
+            'stats' => $stats,
+            'chart' => $chart,
+            'pending' => 8,
+            'bookings' => $bookings,
         ]);
     }
 
@@ -60,7 +60,8 @@ class DashboardController extends Controller
      */
     private function buildChart(array $values, int $max): array
     {
-        $w = 1000; $h = 200;
+        $w = 1000;
+        $h = 200;
         $n = count($values);
         $pts = [];
         foreach ($values as $i => $v) {
@@ -85,8 +86,8 @@ class DashboardController extends Controller
 
         return [
             'line' => $d,
-            'area' => $d . " L{$w},{$h} L0,{$h} Z",
-            'max'  => $max,
+            'area' => $d." L{$w},{$h} L0,{$h} Z",
+            'max' => $max,
         ];
     }
 }

@@ -5,7 +5,6 @@ namespace Database\Seeders;
 use App\Models\Booking;
 use App\Models\Doctor;
 use App\Models\Pet;
-use App\Models\Rating;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -31,7 +30,6 @@ class DatabaseSeeder extends Seeder
         if (Booking::where('code', 'BK-2026-0001')->exists()) {
             return;
         }
-
 
         $milo = Pet::create(['user_id' => $owner->id, 'name' => 'Milo', 'species' => 'Kucing', 'breed' => 'Persia', 'gender' => 'Jantan', 'age' => '2 tahun']);
         Pet::create(['user_id' => $owner->id, 'name' => 'Bruno', 'species' => 'Anjing', 'breed' => 'Golden Retriever', 'gender' => 'Jantan', 'age' => '3 tahun']);

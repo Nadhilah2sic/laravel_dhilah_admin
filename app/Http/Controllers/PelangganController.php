@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Models\Pelanggan;
 use Illuminate\Http\Request;
 
@@ -12,7 +13,8 @@ class PelangganController extends Controller
     public function index()
     {
         $data['dataPelanggan'] = Pelanggan::all();
-		return view('admin.pelanggan.index',$data);
+
+        return view('admin.pelanggan.index', $data);
     }
 
     /**
@@ -26,20 +28,20 @@ class PelangganController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-   public function store(Request $request)
-{
-    //dd($request->all());
+    public function store(Request $request)
+    {
+        // dd($request->all());
         $data['first_name'] = $request->first_name;
-		$data['last_name'] = $request->last_name;
-		$data['birthday'] = $request->birthday;
-		$data['gender'] = $request->gender;
-		$data['email'] = $request->email;
-		$data['phone'] = $request->phone;
+        $data['last_name'] = $request->last_name;
+        $data['birthday'] = $request->birthday;
+        $data['gender'] = $request->gender;
+        $data['email'] = $request->email;
+        $data['phone'] = $request->phone;
 
-		Pelanggan::create($data);
+        Pelanggan::create($data);
 
-		return redirect()->route('pelanggan.index')->with('success','Penambahan Data Berhasil!');
-}
+        return redirect()->route('pelanggan.index')->with('success', 'Penambahan Data Berhasil!');
+    }
 
     /**
      * Display the specified resource.
@@ -55,6 +57,7 @@ class PelangganController extends Controller
     public function edit(string $id)
     {
         $data['dataPelanggan'] = Pelanggan::findOrFail($id);
+
         return view('admin.pelanggan.edit', $data);
     }
 
@@ -74,7 +77,8 @@ class PelangganController extends Controller
         $pelanggan->phone = $request->phone;
 
         $pelanggan->save();
-        return redirect()->route('pelanggan.index')->with('success','Perubahan Data Berhasil!');
+
+        return redirect()->route('pelanggan.index')->with('success', 'Perubahan Data Berhasil!');
     }
 
     /**
@@ -85,6 +89,7 @@ class PelangganController extends Controller
         $pelanggan_id = $id;
         $pelanggan = Pelanggan::findOrFail($pelanggan_id);
         $pelanggan->delete();
+
         return redirect()->route('pelanggan.index')->with('success', 'Data Berhasil Dihapus!');
     }
 }
