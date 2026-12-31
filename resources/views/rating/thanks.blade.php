@@ -4,7 +4,7 @@
 @section('content')
 <div class="mx-auto max-w-md px-4 py-14 text-center">
     <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-teal-100 text-2xl">💙</span>
-    <h1 class="mt-4 text-2xl font-bold text-slate-900">Terima kasih atas penilaian Anda!</h1>
+    <h1 class="mt-4 text-3xl font-bold text-[#0f2f57]">Terima kasih atas penilaian Anda!</h1>
     <p class="text-sm text-slate-500">Masukan Anda membantu kami memberikan layanan terbaik untuk anabul.</p>
 
     <div class="card mt-6 text-left">

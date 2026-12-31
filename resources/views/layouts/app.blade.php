@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-[#f7f9fc] text-slate-800 antialiased">
+<body class="min-h-screen bg-[#eff5fe] text-slate-800 antialiased">
     {{-- Cangkang admin hanya untuk admin; tamu & pemilik hewan memakai navbar biasa. --}}
     @if (auth('admin')->check())
         <div class="min-h-screen lg:flex">

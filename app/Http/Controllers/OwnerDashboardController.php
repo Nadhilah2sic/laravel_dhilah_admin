@@ -18,6 +18,8 @@ class OwnerDashboardController extends Controller
         $stats = [
             'pets' => $user->pets()->count(),
             'active' => $user->bookings()->whereIn('status', Booking::ACTIVE_STATUSES)->count(),
+            'pending' => $user->bookings()->where('status', 'pending')->count(),
+            'approved' => $user->bookings()->where('status', 'approved')->count(),
             'done' => $user->bookings()->where('status', 'completed')->count(),
         ];
 
@@ -32,6 +34,10 @@ class OwnerDashboardController extends Controller
 
         $pets = $user->pets()->latest()->take(4)->get();
 
-        return view('dashboard', compact('stats', 'upcoming', 'pets'));
+        // Contoh hasil: "Milo dan Bruno".
+        $petNames = $user->pets()->orderBy('id')->pluck('name')->join(', ', ' dan ');
+        $joined = $user->created_at->locale('id')->translatedFormat('F Y');
+
+        return view('dashboard', compact('stats', 'upcoming', 'pets', 'petNames', 'joined'));
     }
 }

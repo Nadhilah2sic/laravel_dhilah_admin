@@ -2,8 +2,19 @@
 @section('title', 'Beri Penilaian Dokter')
 
 @section('content')
+<style>
+    /* Urutan bintang dibalik (5..1), jadi "~" mengenai semua bintang di bawah nilai yang dipilih. */
+    .star-rating input:checked ~ label { color: #fbbf24; }
+    /* Pratinjau saat kursor diarahkan ke bintang. */
+    .star-rating:hover label { color: #cbd5e1; }
+    .star-rating label:hover,
+    .star-rating label:hover ~ label { color: #fbbf24; }
+    /* Penanda fokus untuk pengguna keyboard. */
+    .star-rating input:focus-visible + label { outline: 2px solid #3b82f6; border-radius: 6px; }
+</style>
+
 <div class="mx-auto max-w-4xl px-4 py-8">
-    <h1 class="text-2xl font-bold text-slate-900">Beri Penilaian</h1>
+    <h1 class="text-3xl font-bold text-[#0f2f57]">Beri Penilaian</h1>
     <p class="mb-5 text-sm text-slate-500">Bagikan pengalaman kunjungan {{ $booking->pet->name }} (ID {{ $booking->code }}).</p>
 
     <div class="grid gap-4 lg:grid-cols-3">

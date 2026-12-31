@@ -2,11 +2,11 @@
 @section('title', 'Detail Booking '.$booking->code)
 
 @section('content')
-<div class="mx-auto max-w-5xl px-4 py-8">
+<div class="mx-auto max-w-7xl px-4 py-8">
     @include('partials.flash')
 
     <a href="{{ route('booking.history') }}" class="text-xs font-medium text-blue-600 hover:underline">← Riwayat booking</a>
-    <h1 class="mt-1 text-2xl font-bold text-slate-900">
+    <h1 class="mt-1 text-3xl font-bold text-[#0f2f57]">
         {{ $booking->status === 'completed' ? 'Kunjungan Selesai' : 'Detail Booking' }}
     </h1>
     <p class="text-sm text-slate-500">{{ $booking->code }} · {{ $booking->date_label }}, {{ $booking->time_label }}</p>

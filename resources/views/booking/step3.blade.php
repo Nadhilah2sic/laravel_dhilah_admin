@@ -2,8 +2,8 @@
 @section('title', 'Konfirmasi Booking')
 
 @section('content')
-<div class="mx-auto max-w-5xl px-4 py-8">
-    <h1 class="text-2xl font-bold text-slate-900">Konfirmasi Booking</h1>
+<div class="mx-auto max-w-7xl px-4 py-8">
+    <h1 class="text-3xl font-bold text-[#0f2f57]">Konfirmasi Booking</h1>
     <p class="mb-5 text-sm text-slate-500">Periksa kembali data kunjungan sebelum dikirim.</p>
 
     @include('booking._stepper', ['step' => 3])

@@ -3,7 +3,7 @@
 
 @section('content')
 <div class="mx-auto max-w-6xl px-4 py-8">
-    <h1 class="text-2xl font-bold text-slate-900">Jadwal Dokter</h1>
+    <h1 class="text-3xl font-bold text-[#0f2f57]">Jadwal Dokter</h1>
     <p class="text-sm text-slate-500">Lihat hari praktik setiap dokter sebelum membuat booking.</p>
 
     <div class="mt-6 grid gap-4 md:grid-cols-2">

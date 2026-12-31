@@ -4,7 +4,7 @@
 @section('content')
 <div class="mx-auto max-w-6xl px-4 py-8">
     @include('partials.flash')
-    <h1 class="text-2xl font-bold text-slate-900">Data Hewan</h1>
+    <h1 class="text-3xl font-bold text-[#0f2f57]">Data Hewan</h1>
     <p class="text-sm text-slate-500">Kelola hewan peliharaan Anda agar booking lebih cepat.</p>
 
     <div class="mt-6 grid gap-4 lg:grid-cols-3">

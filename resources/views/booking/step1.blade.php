@@ -2,19 +2,19 @@
 @section('title', 'Buat Booking — Data Hewan')
 
 @section('content')
-<div class="mx-auto max-w-5xl px-4 py-8">
-    <h1 class="text-2xl font-bold text-slate-900">Buat Booking Baru</h1>
-    <p class="mb-5 text-sm text-slate-500">Isi kebutuhan kunjungan dengan langkah-langkah berikut.</p>
+<div class="mx-auto max-w-7xl px-4 py-8">
+    <h1 class="text-3xl font-bold text-[#0f2f57]">Buat Booking Baru</h1>
+    <p class="mb-8 text-slate-500">Ceritakan kebutuhan anabul, kami bantu siapkan perawatannya.</p>
 
     @include('booking._stepper', ['step' => 1])
 
-    <form method="POST" action="{{ route('booking.store-pet') }}" class="grid gap-4 lg:grid-cols-3">
+    <form method="POST" action="{{ route('booking.store-pet') }}" class="grid items-start gap-7 lg:grid-cols-3">
         @csrf
-        <div class="card lg:col-span-2">
-            <h2 class="text-sm font-bold text-slate-800">Data hewan</h2>
-            <p class="mb-4 text-xs text-slate-500">Langkah 1 dari 3 · Pilih hewan atau tambahkan hewan baru.</p>
+        <div class="card p-7 lg:col-span-2">
+            <h2 class="text-2xl font-bold text-[#0f2f57]">Data hewan</h2>
+            <p class="mb-6 mt-1 text-slate-500">Langkah 1 dari 3 · Pilih hewan atau lengkapi keluhannya.</p>
 
-            <div class="space-y-3">
+            <div class="space-y-5">
                 <div>
                     <label class="label" for="pet_id">Pilih hewan</label>
                     <select id="pet_id" name="pet_id" class="input">
@@ -34,7 +34,7 @@
                 @php
                     $v = fn ($k) => old($k, $draft[$k] ?? '');
                 @endphp
-                <div class="grid gap-3 sm:grid-cols-2">
+                <div class="grid gap-5 sm:grid-cols-2">
                     <div>
                         <label class="label" for="name">Nama hewan</label>
                         <input id="name" name="name" value="{{ $v('name') }}" class="input @error('name') input-error @enderror" required>
@@ -53,15 +53,7 @@
                         <label class="label" for="breed">Ras</label>
                         <input id="breed" name="breed" value="{{ $v('breed') }}" class="input">
                     </div>
-                    <div>
-                        <label class="label" for="gender">Jenis kelamin</label>
-                        <select id="gender" name="gender" class="input">
-                            <option value="">— Pilih —</option>
-                            @foreach (['Jantan', 'Betina'] as $g)
-                                <option value="{{ $g }}" @selected($v('gender') === $g)>{{ $g }}</option>
-                            @endforeach
-                        </select>
-                    </div>
+                    <input type="hidden" id="gender" name="gender" value="{{ $v('gender') }}">
                     <div>
                         <label class="label" for="age">Usia</label>
                         <input id="age" name="age" value="{{ $v('age') }}" class="input" placeholder="Contoh: 2 tahun">
@@ -70,8 +62,8 @@
 
                 <div>
                     <label class="label" for="complaint">Keluhan utama</label>
-                    <textarea id="complaint" name="complaint" rows="3" class="input @error('complaint') input-error @enderror" placeholder="Ceritakan gejala yang dialami hewan Anda" required>{{ $v('complaint') }}</textarea>
-                    <p class="mt-1 text-[11px] text-slate-400">Semakin jelas keluhan, semakin siap dokter menangani.</p>
+                    <textarea id="complaint" name="complaint" rows="4" class="input @error('complaint') input-error @enderror" placeholder="Ceritakan gejala yang dialami hewan Anda" required>{{ $v('complaint') }}</textarea>
+                    <p class="mt-1 text-[11px] text-slate-400">Jelaskan gejala dan sejak kapan keluhan muncul.</p>
                     @error('complaint')<p class="field-error">{{ $message }}</p>@enderror
                 </div>
                 <div>
@@ -80,25 +72,34 @@
                 </div>
             </div>
 
-            <div class="mt-5 flex justify-between">
-                <a href="{{ route('dashboard') }}" class="btn btn-outline">Batal</a>
-                <button class="btn btn-primary">Lanjutkan →</button>
+            <div class="mt-7 flex justify-between">
+                <a href="{{ route('dashboard') }}" class="btn btn-outline px-5 py-3">Batal</a>
+                <button class="btn btn-primary px-5 py-3">Lanjutkan <x-icon name="arrow-right" /></button>
             </div>
         </div>
 
-        <aside class="space-y-3">
-            <div class="card">
-                <h3 class="text-sm font-bold text-slate-800">Hewan terpilih</h3>
-                <div class="mt-3 flex items-center gap-3">
-                    <span id="sideEmoji" class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-xl">🐾</span>
+        <aside class="space-y-6">
+            <div class="card p-7">
+                <h3 class="text-2xl font-bold text-[#0f2f57]">Hewan terpilih</h3>
+                <div class="mt-5 flex items-center gap-4">
+                    <span class="rounded-xl bg-[#ccfbf1] p-3 text-[#0f2f57]">
+                        <span data-icon="Kucing"><x-icon name="cat" class="h-6 w-6" /></span>
+                        <span data-icon="Anjing" hidden><x-icon name="dog" class="h-6 w-6" /></span>
+                        <span data-icon="lain" hidden><x-icon name="paw" class="h-6 w-6" /></span>
+                    </span>
                     <div>
-                        <p id="sideName" class="text-sm font-semibold text-slate-800">—</p>
-                        <p id="sideDesc" class="text-xs text-slate-500">Isi data hewan di samping</p>
+                        <p id="sideName" class="font-semibold">—</p>
+                        <p id="sideDesc" class="text-sm text-slate-500"></p>
                     </div>
                 </div>
+                <p class="mt-5 text-slate-500">Data hewan ini diambil dari profil Anda. Pastikan usia dan keluhan sudah sesuai.</p>
             </div>
-            <div class="rounded-xl border border-teal-200 bg-teal-50 p-4 text-xs text-teal-800">
-                Data hewan akan tersimpan otomatis di akun Anda setelah booking dikirim, sehingga lain kali tidak perlu mengisi ulang.
+            <div class="flex gap-3 px-4">
+                <span class="text-xl text-[#3b82f6]" aria-hidden="true">ⓘ</span>
+                <div>
+                    <p class="font-semibold text-[#0f2f57]">Bantu dokter memahami kondisi <span id="infoName">hewan Anda</span></p>
+                    <p class="text-slate-500">Tuliskan keluhan sedetail mungkin. Untuk keadaan darurat, segera hubungi klinik.</p>
+                </div>
             </div>
         </aside>
     </form>
@@ -108,13 +109,12 @@
 @push('scripts')
 <script>
     const $ = (id) => document.getElementById(id);
-    const emojis = {Kucing: '🐱', Anjing: '🐶', Kelinci: '🐰', Burung: '🐦'};
-
     function refreshSide() {
         $('sideName').textContent = $('name').value || '—';
-        const desc = [($('species').value + ' ' + $('breed').value).trim(), $('gender').value, $('age').value].filter(Boolean).join(' · ');
-        $('sideDesc').textContent = desc || 'Isi data hewan di samping';
-        $('sideEmoji').textContent = emojis[$('species').value] || '🐾';
+        $('infoName').textContent = $('name').value || 'hewan Anda';
+        $('sideDesc').textContent = [($('species').value + ' ' + $('breed').value).trim(), $('gender').value, $('age').value].filter(Boolean).join(' · ');
+        const kind = ['Kucing', 'Anjing'].includes($('species').value) ? $('species').value : 'lain';
+        document.querySelectorAll('[data-icon]').forEach((el) => el.hidden = el.dataset.icon !== kind);
     }
 
     $('pet_id').addEventListener('change', (e) => {
