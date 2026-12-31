@@ -3,8 +3,10 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use App\Notifications\WelcomeUser;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
 class UserCrudTest extends TestCase
@@ -112,5 +114,19 @@ class UserCrudTest extends TestCase
             ->assertRedirect(route('user.index'))->assertSessionHas('success');
 
         $this->assertDatabaseMissing('users', ['id' => $user->id]);
+    }
+
+    public function test_user_baru_menerima_email_selamat_datang(): void
+    {
+        Notification::fake();
+
+        $this->actingAs(User::factory()->create(['role' => 'admin']))->post(route('user.store'), [
+            'name' => 'Budi',
+            'email' => 'budi@example.com',
+            'password' => 'rahasia123',
+            'password_confirmation' => 'rahasia123',
+        ])->assertRedirect(route('user.index'));
+
+        Notification::assertSentTo(User::where('email', 'budi@example.com')->firstOrFail(), WelcomeUser::class);
     }
 }
