@@ -7,6 +7,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Rating extends Model
 {
+    /** Data pelanggan selalu di database utama, walau diakses lewat Doctor (database admin). */
+    public function getConnectionName(): ?string
+    {
+        return $this->connection ?? config('database.default');
+    }
+
     protected $fillable = ['booking_id', 'doctor_id', 'user_id', 'stars', 'comment'];
 
     public const LABELS = [1 => 'Kurang', 2 => 'Cukup', 3 => 'Baik', 4 => 'Sangat Baik', 5 => 'Sangat Baik'];

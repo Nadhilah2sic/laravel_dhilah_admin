@@ -23,18 +23,23 @@
                     <a href="{{ route('admin.bookings.index') }}" class="nav-link {{ $active('admin.bookings.*') }}">Booking</a>
                     <a href="{{ route('admin.doctors.index') }}" class="nav-link {{ $active('admin.doctors.*') }}">Dokter</a>
                 @else
-                    <a href="{{ route('dashboard') }}" class="nav-link {{ $active('dashboard') }}">Dashboard</a>
+                    <a href="{{ route('dashboard') }}" class="nav-link {{ request()->routeIs('dashboard') ? '!text-[#2dc4b0] !font-semibold' : '' }}">Dasbor</a>
                     <a href="{{ route('schedule') }}" class="nav-link {{ $active('schedule') }}">Jadwal Dokter</a>
                     <a href="{{ route('booking.history') }}" class="nav-link {{ $active('booking.history', 'booking.show', 'rating.*') }}">Riwayat Booking</a>
                 @endif
 
+                @unless ($user->isAdmin())
+                    <a href="{{ route('booking.history') }}" class="text-slate-500" aria-label="Status booking"><x-icon name="bell" class="h-6 w-6" /></a>
+                @endunless
+
                 <details class="relative">
                     <summary class="flex cursor-pointer list-none items-center gap-2">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-teal-500 text-xs font-bold text-white">{{ $user->initials }}</span>
+                        <span class="flex h-11 w-11 items-center justify-center rounded-full bg-[#ccfbf1] text-sm font-bold text-[#0f2f57]">{{ $user->initials }}</span>
                         <span class="hidden text-left leading-tight sm:block">
                             <span class="block text-xs font-semibold text-slate-800">{{ $user->name }}</span>
                             <span class="block text-[11px] text-slate-500">{{ $user->isAdmin() ? 'Admin klinik' : 'Pemilik hewan' }}</span>
                         </span>
+                        <span aria-hidden="true" class="text-slate-500">⌄</span>
                     </summary>
                     <div class="absolute right-0 mt-2 w-48 rounded-lg border border-slate-200 bg-white p-1 shadow-lg">
                         @unless ($user->isAdmin())

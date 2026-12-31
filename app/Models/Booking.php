@@ -8,6 +8,12 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Booking extends Model
 {
+    /** Data pelanggan selalu di database utama, walau diakses lewat Doctor (database admin). */
+    public function getConnectionName(): ?string
+    {
+        return $this->connection ?? config('database.default');
+    }
+
     protected $fillable = [
         'code', 'user_id', 'pet_id', 'doctor_id', 'booking_date', 'booking_time',
         'complaint', 'notes', 'status', 'queue_number', 'admin_message',

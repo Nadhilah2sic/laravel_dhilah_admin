@@ -5,7 +5,7 @@
 <div class="mx-auto max-w-3xl px-4 py-8">
     @include('partials.flash')
     <a href="{{ route('booking.show', $booking) }}" class="text-xs font-medium text-blue-600 hover:underline">← Detail booking</a>
-    <h1 class="mt-1 text-2xl font-bold text-slate-900">Ubah Booking</h1>
+    <h1 class="mt-1 text-3xl font-bold text-[#0f2f57]">Ubah Booking</h1>
     <p class="text-sm text-slate-500">{{ $booking->code }} · {{ $booking->pet->emoji }} {{ $booking->pet->name }}. Perubahan hanya bisa dilakukan selama booking masih menunggu konfirmasi.</p>
 
     <form method="POST" action="{{ route('booking.update', $booking) }}" class="card mt-5 space-y-4">
