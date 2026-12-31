@@ -5,7 +5,8 @@ namespace Tests\Feature;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Http;
+use Laravel\Socialite\Facades\Socialite;
+use Laravel\Socialite\Two\User as SocialiteUser;
 use Tests\TestCase;
 
 class GoogleLoginTest extends TestCase
@@ -20,22 +21,21 @@ class GoogleLoginTest extends TestCase
 
     private function fakeGoogle(string $email, bool $verified = true): void
     {
-        Http::fake([
-            'oauth2.googleapis.com/*' => Http::response(['access_token' => 'token']),
-            'openidconnect.googleapis.com/*' => Http::response([
-                'sub' => 'g-1', 'email' => $email, 'email_verified' => $verified, 'name' => 'Ina Cantik',
-            ]),
-        ]);
+        $google = (new SocialiteUser)
+            ->setRaw(['email_verified' => $verified])
+            ->map(['id' => 'g-1', 'email' => $email, 'name' => 'Ina Cantik']);
+
+        Socialite::shouldReceive('driver->user')->andReturn($google);
     }
 
     private function callbackFromGoogle()
     {
-        return $this->withSession(['google_state' => 'abc'])->get(route('google.callback', ['state' => 'abc', 'code' => 'x']));
+        return $this->get(route('google.callback'));
     }
 
     public function test_tombol_mengarah_ke_google(): void
     {
-        $response = $this->get(route('google.redirect'));
+        $response = $this->get(route('redirect.google'));
 
         $this->assertStringStartsWith('https://accounts.google.com/', $response->headers->get('Location'));
     }
@@ -61,10 +61,15 @@ class GoogleLoginTest extends TestCase
         $this->assertFalse(Hash::check('password', $user->fresh()->password));
     }
 
-    public function test_state_salah_atau_email_belum_terverifikasi_ditolak(): void
+    public function test_state_salah_ditolak(): void
     {
         $this->get(route('google.callback', ['state' => 'palsu', 'code' => 'x']))->assertRedirect(route('login'));
 
+        $this->assertGuest('web');
+    }
+
+    public function test_email_belum_terverifikasi_ditolak(): void
+    {
         $this->fakeGoogle('ina@example.com', false);
         $this->callbackFromGoogle()->assertRedirect(route('login'));
 

@@ -53,7 +53,7 @@
             <button class="btn btn-primary btn-block">Daftar →</button>
         </form>
 
-        <a href="{{ route('google.redirect') }}" class="btn btn-outline btn-block mt-3">Daftar dengan Google</a>
+        <a href="{{ route('redirect.google') }}" class="btn btn-outline btn-block mt-3">Daftar dengan Google</a>
 
         <p class="mt-4 text-center text-xs text-slate-500">Sudah punya akun? <a href="{{ route('login') }}" class="font-semibold text-blue-600 hover:underline">Masuk</a></p>
     </div>
